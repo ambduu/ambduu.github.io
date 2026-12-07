@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify CRO Checklist: 25 Conversion Fixes (Developer's View) · codebrew</title>
+<meta name="description" content="A Shopify CRO checklist from a Shopify Plus developer: 25 practical conversion rate optimization fixes for tracking, speed, search, product pages, cart and checkout.">
+<meta name="author" content="Germanjit Singh Sandhu">
+<link rel="canonical" href="https://codebrew.pt/blog/shopify-cro-checklist.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://codebrew.pt/blog/shopify-cro-checklist.html">
+<meta property="og:title" content="Shopify CRO checklist: 25 fixes that lift conversion (developer's view)"><meta property="og:description" content="25 practical Shopify conversion rate optimization fixes for tracking, speed, search, product pages, cart and checkout.">
+<meta property="og:image" content="https://codebrew.pt/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-07"><meta property="article:author" content="https://codebrew.pt/">
+<meta name="theme-color" content="#110d09">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://codebrew.pt/blog/shopify-cro-checklist.html#article", "headline": "Shopify CRO checklist: 25 fixes that lift conversion (developer's view)", "description": "A Shopify CRO checklist from a Shopify Plus developer: 25 practical conversion rate optimization fixes for tracking, speed, search, product pages, cart and checkout.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "url": "https://codebrew.pt/blog/shopify-cro-checklist.html", "mainEntityOfPage": "https://codebrew.pt/blog/shopify-cro-checklist.html", "image": "https://codebrew.pt/assets/og.jpg", "keywords": ["shopify cro checklist", "shopify conversion rate optimization", "Shopify CRO", "Shopify speed", "Shopify checkout"], "author": {"@type": "Person", "name": "Germanjit Singh Sandhu", "url": "https://codebrew.pt/"}, "publisher": {"@id": "https://codebrew.pt/#codebrew"}, "isPartOf": {"@id": "https://codebrew.pt/blog/#blog"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://codebrew.pt/"}, {"@type": "ListItem", "position": 2, "name": "Notes from the brewhouse", "item": "https://codebrew.pt/blog/"}, {"@type": "ListItem", "position": 3, "name": "Shopify CRO checklist", "item": "https://codebrew.pt/blog/shopify-cro-checklist.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Rye&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.page-head.post h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; }
+.byline { font-size: 14px; color: var(--muted); margin-top: 22px; }
+.byline b { color: var(--fg); font-weight: 600; }
+.copy > section { min-width: 0; }
+.copy .tldr { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.copy .tldr p:last-child { margin-bottom: 0; }
+.copy code { font-family: var(--mono, ui-monospace, monospace); font-size: .9em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.copy ol.checklist { counter-reset: none; }
+.copy ol.checklist > li { margin-bottom: 14px; }
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("brew-theme")||"dark"}catch(e){}try{var _p=sessionStorage.getItem("brew-pour")||sessionStorage.getItem("brew-return");if(_p){var _c=(JSON.parse(_p).color)||"#e9a22a";document.documentElement.classList.add("pouring");document.documentElement.style.setProperty("--pour-c",_c)}}catch(e){}</script>
+</head>
+<body id="top">
+<main id="main">
+  <header class="page-head post shell">
+    <div class="ph-text">
+      <span class="eyebrow mono rv">Notes from the brewhouse · CRO · Speed · Checkout</span>
+      <h1 data-split>Shopify CRO checklist: 25 fixes that lift conversion (developer's view)</h1>
+      <p class="byline rv" style="--d:.2s">By <b>Germanjit Singh Sandhu</b>, Shopify Plus partner, Portugal · Published <time datetime="2026-12-07">7 December 2026</time></p>
+    </div>
+  </header>
+  <article class="shell copy">
+    <section>
+      <span class="kick mono">TL;DR</span>
+      <h2>The short version</h2>
+      <div class="tldr">
+        <p><strong>Shopify conversion rate optimization is mostly removing friction, not adding widgets.</strong> Measure the funnel first, make product pages fast (Shopify rates LCP of 2.5 seconds or less as good), show full costs and delivery information before checkout, keep the cart editable without reloads, and offer express payment buttons. Ship fixes one at a time so you can tell what worked.</p>
+        <p>The 25 fixes below are grouped by funnel stage. Most are theme-level changes a Shopify developer can make in hours, not weeks.</p>
+      </div>
+    </section>
+    <section>
+      <span class="kick mono">Why a developer's view</span>
+      <h2>Where conversions actually leak</h2>
+      <p>Most CRO checklists are written by marketers and focus on copy and colour. Those matter, but in the stores I work on, the bigger losses are often technical: a slow main image, a variant picker that lets shoppers pick a sold-out size, a cart that reloads the page, an app script that breaks the add-to-cart button on one browser.</p>
+      <p>The research on checkout behaviour points the same way. Across 50 studies, Baymard Institute puts the <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener">average documented cart abandonment rate at 70.22%</a>, and in its survey the top reasons (excluding "just browsing") are extra costs being too high (40%), slow delivery (20%), not trusting the site with card details (19%), forced account creation (18%), a long or complicated checkout (17%) and website errors or crashes (17%). Nearly every item on that list is something you can fix in the theme or checkout.</p>
+    </section>
+    <section>
+      <span class="kick mono">Fixes 1–3</span>
+      <h2>Measure before you change anything</h2>
+      <ol class="checklist">
+        <li><strong>Read your funnel.</strong> Shopify's <a href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/behaviour-reports" rel="noopener">conversion rate breakdown report</a> shows sessions with cart additions, sessions that reached checkout and sessions that completed it. Split it by device: if mobile drops off far more than desktop at one step, start there.</li>
+        <li><strong>Check that tracking is honest.</strong> Place a test order and confirm each ad and analytics platform records one purchase, not zero or two. Since the checkout upgrades, purchase tracking should come from <a href="https://shopify.dev/docs/apps/build/marketing-analytics/pixels" rel="noopener">web pixels</a>, not old scripts.</li>
+        <li><strong>Write down a baseline.</strong> Conversion rate, add-to-cart rate and average order value for the last 30 days, per device. Without it, every later "improvement" is a guess.</li>
+      </ol>
+    </section>
+    <section>
+      <span class="kick mono">Fixes 4–8</span>
+      <h2>Speed: the quiet conversion lever</h2>
+      <ol class="checklist" start="4">
+        <li><strong>Check real-user Core Web Vitals.</strong> The <a href="https://help.shopify.com/en/manual/online-store/web-performance/web-performance-reports" rel="noopener">Web performance dashboard</a> uses real visitor data. Shopify rates LCP of 2.5 s or less, INP of 200 ms or less and CLS of 0.1 or less as good. Find which page types miss.</li>
+        <li><strong>Never lazy-load the main product or hero image.</strong> Shopify's own guidance is to <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/never-lazy-load-lcp-image" rel="noopener">never lazy-load the LCP image</a> and to <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/set-fetchpriority-high-on-lcp-image" rel="noopener">set <code>fetchpriority="high"</code></a> on it. Lazy-load everything below the fold instead.</li>
+        <li><strong>Serve correctly sized images.</strong> Use <code>image_url</code> with <code>image_tag</code> and proper <code>srcset</code> and <code>sizes</code>, as in Shopify's <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/use-responsive-images" rel="noopener">responsive images guide</a>, so phones don't download desktop-sized photos.</li>
+        <li><strong>Audit apps you no longer use.</strong> Uninstalled apps can leave snippets behind in the theme. Search the theme code for app names and remove dead includes; for active apps, prefer theme app extensions over injected scripts.</li>
+        <li><strong>Reserve space for everything that loads late.</strong> Review stars, badges, banners and payment icons that pop in shift the layout and cause mis-taps. Give them fixed dimensions to keep CLS low.</li>
+      </ol>
+      <p>More on this on my <a href="../shopify-speed-optimization.html">Shopify speed optimization</a> page.</p>
+    </section>
+    <section>
+      <span class="kick mono">Fixes 9–11</span>
+      <h2>Navigation and search</h2>
+      <ol class="checklist" start="9">
+        <li><strong>Make search work for how people type.</strong> Use <a href="https://help.shopify.com/en/manual/online-store/search-and-discovery" rel="noopener">Shopify Search &amp; Discovery</a> to add synonyms (for example "trainers" and "sneakers"), boost key products and set up filters. Then search your own store for your top ten products and fix what fails.</li>
+        <li><strong>Give collections useful filters.</strong> Size, colour, price and availability, with sold-out items filtered or sorted last. Filters that return zero results should be hidden.</li>
+        <li><strong>Keep the menu shallow.</strong> Shoppers should reach any product in a few taps on mobile. Test the menu with your thumb, not a mouse.</li>
+      </ol>
+    </section>
+    <section>
+      <span class="kick mono">Fixes 12–17</span>
+      <h2>Product pages</h2>
+      <ol class="checklist" start="12">
+        <li><strong>Fix variant logic.</strong> Unavailable combinations should be clearly marked, the price and image should update with the selection, and the URL should reflect the chosen variant so shared links open the right one.</li>
+        <li><strong>Show delivery and returns next to the buy button.</strong> Delivery speed and returns policy are among the top abandonment reasons in Baymard's survey. A short line with delivery estimate and returns window, with a link to the full policy, answers the question before checkout.</li>
+        <li><strong>Show the full price early.</strong> If you charge shipping, show the free-shipping threshold or a shipping estimate on the product page or cart. Surprise costs at checkout are the single biggest abandonment reason in the same survey.</li>
+        <li><strong>Keep the add-to-cart button reachable.</strong> On long mobile product pages, a sticky add-to-cart bar helps, as long as it doesn't cover content or cookie banners.</li>
+        <li><strong>Turn on accelerated checkout buttons where they fit.</strong> <a href="https://help.shopify.com/en/manual/online-store/dynamic-checkout" rel="noopener">Accelerated checkout buttons</a> such as Shop Pay, Apple Pay and Google Pay let returning buyers skip form filling. Test whether they help or distract on your product pages before keeping them there.</li>
+        <li><strong>Write for the decision, not the brand.</strong> Size guides, materials, care, what's in the box and real customer photos answer more questions than a paragraph about passion.</li>
+      </ol>
+    </section>
+    <section>
+      <span class="kick mono">Fixes 18–21</span>
+      <h2>Cart</h2>
+      <ol class="checklist" start="18">
+        <li><strong>Update the cart without page reloads.</strong> Use the <a href="https://shopify.dev/docs/api/ajax/reference/cart" rel="noopener">Cart API</a> with <a href="https://shopify.dev/docs/api/ajax/section-rendering" rel="noopener">section rendering</a> so a quantity change re-renders the cart drawer in one request.</li>
+        <li><strong>Let shoppers edit everything in the cart.</strong> Quantity, remove, and ideally variant changes, without starting over.</li>
+        <li><strong>Add a free-shipping progress bar only if it matches your pricing.</strong> It works when the threshold is reachable with one more item; it annoys when it isn't.</li>
+        <li><strong>Keep cross-sells relevant and light.</strong> Two complementary products beat a carousel of ten. Load them after the cart opens so they never delay it.</li>
+      </ol>
+    </section>
+    <section>
+      <span class="kick mono">Fixes 22–25</span>
+      <h2>Checkout</h2>
+      <ol class="checklist" start="22">
+        <li><strong>Don't force account creation.</strong> Forced accounts are an abandonment reason for 18% of shoppers in Baymard's survey. Keep guest checkout on and offer an account after the order.</li>
+        <li><strong>Use the right checkout layout.</strong> Shopify lets you choose one-page or three-page checkout in the checkout editor. Pick deliberately, and if traffic allows, compare.</li>
+        <li><strong>Add trust in the right step, not everywhere.</strong> On Shopify Plus, <a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest" rel="noopener">Checkout UI Extensions</a> can show a returns reminder or delivery note exactly where doubts appear. On all plans, the Thank you and Order status pages can carry extensions too. I've written a <a href="checkout-extensibility-migration.html">guide to migrating from checkout.liquid to Checkout UI Extensions</a>.</li>
+        <li><strong>Move discount and shipping rules into Shopify Functions.</strong> Rules built with <a href="https://shopify.dev/docs/api/functions" rel="noopener">Shopify Functions</a> run inside checkout, so prices and shipping options are right first time instead of being corrected at the last step.</li>
+      </ol>
+    </section>
+    <section>
+      <span class="kick mono">Common questions</span>
+      <h2>Shopify CRO, briefly answered</h2>
+      <h3>What is a good conversion rate for a Shopify store?</h3>
+      <p>It depends too much on product price, traffic source and market for a single benchmark to be useful. A store selling €20 accessories to returning customers and one selling €2,000 furniture to cold ad traffic should not chase the same number. Compare your store against its own baseline, per device and per channel.</p>
+      <h3>Do I need Shopify Plus for conversion rate optimization?</h3>
+      <p>No. Almost all of this checklist works on any plan, because it lives in the theme, the cart and your settings, and public apps that use Shopify Functions are available on every plan. Plus adds Checkout UI Extensions on the Information, Shipping and Payment steps, custom apps with Shopify Functions, and the Checkout Branding API.</p>
+      <h3>Should I install a CRO app for each fix?</h3>
+      <p>Usually not. Each app can add its own script and styles to every page, which works against fixes 4 to 8. Small, specific changes built into the theme are often lighter and easier to maintain.</p>
+    </section>
+    <section>
+      <span class="kick mono">How to use this list</span>
+      <h2>Ship one fix at a time, and measure</h2>
+      <p>Rank the fixes by likely impact and effort, ship the quick ones first, and change one meaningful thing at a time so you can attribute results. A/B test when you have enough traffic and orders to reach a reliable result; otherwise compare before and after over a sensible period, and note any campaigns or seasonal swings that may have moved the numbers.</p>
+      <p>Avoid fixes that add weight without evidence: countdown timers that reset, popups on the first second of a visit, and apps that each load their own script on every page.</p>
+    </section>
+    <section>
+      <span class="kick mono">Order up</span>
+      <h2>Want these fixes built, not just listed?</h2>
+      <p>I'm Germanjit, a Shopify Plus developer based in Portugal who has been building Shopify stores since 2015. I run CRO audits that end in shipped code: theme changes, cart rebuilds, checkout extensions and speed work. See my <a href="https://codebrew.pt/shopify-cro.html">Shopify CRO service</a> or read how to <a href="https://codebrew.pt/hire-shopify-developer.html">hire a Shopify developer</a>.</p>
+      <div class="cta-row"><a class="btn" href="https://codebrew.pt/#tram">Get in touch <span class="badge"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn ghost" href="https://codebrew.pt/shopify-cro.html">Shopify CRO service</a></div>
+    </section>
+  </article>
+  <nav class="shell related" aria-label="More from the brewhouse">
+    <span class="mono muted">More from the brewhouse</span>
+    <ul><li><a class="chip" href="index.html">All notes</a></li><li><a class="chip" href="checkout-extensibility-migration.html">checkout.liquid migration guide</a></li><li><a class="chip" href="../shopify-cro.html">Shopify CRO</a></li><li><a class="chip" href="../shopify-speed-optimization.html">Speed optimization</a></li><li><a class="chip" href="../themes.html">Custom themes</a></li><li><a class="chip" href="../hire-shopify-developer.html">Hire a Shopify developer</a></li></ul>
+  </nav>
+</main>
+<a class="back" href="../index.html">&larr; Back to the brewhouse (home)</a>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/Flip.min.js" defer></script>
+<script src="../assets/vendor/Draggable.min.js" defer></script>
+<script src="../assets/vendor/Physics2DPlugin.min.js" defer></script>
+<script src="../assets/vendor/CustomEase.min.js" defer></script>
+<script src="../assets/vendor/CustomWiggle.min.js" defer></script>
+<script src="../assets/vendor/SplitText.min.js" defer></script>
+<script src="../assets/fun.js" defer></script>
+<script src="blog.js" defer></script>
+</body>
+</html>

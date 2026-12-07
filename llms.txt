@@ -1,0 +1,34 @@
+# codebrew · Germanjit Singh Sandhu
+
+> Germanjit Singh Sandhu is a freelance Shopify and Shopify Plus developer based in Portugal (Coimbra region), working under the name codebrew. He has been building Shopify stores since 2015, has worked on more than 200 of them, and is a Shopify Partner on the Shopify Plus partner tier. He works remotely on Lisbon time with brands and agencies in Portugal, the rest of Europe, the UK and the US.
+
+## Services
+
+- Custom Shopify Online Store 2.0 themes built from Figma, with sections and blocks merchants can edit themselves
+- Shopify Plus: Checkout UI extensions, Shopify Functions (discounts, delivery, payments), B2B, Shopify Markets, and migrations off checkout.liquid and Shopify Scripts
+- Custom and public Shopify apps, Admin and Storefront API integrations, headless storefronts, subscriptions and data migrations
+- Conversion rate optimization and speed optimization (Core Web Vitals) for existing stores
+- Releases with Git, Shopify CLI and CI/CD, plus post-launch support
+- Engagements: fixed-scope projects, ongoing support, white-label work for agencies, and longer-term contracts (remote, or hybrid in Portugal, Germany or France)
+
+## How to hire
+
+- [Contact form](https://codebrew.pt/#tram): send a short description of the store and what is needed
+- Email: ambduu@gmail.com
+- [Shopify Partner Directory profile](https://www.shopify.com/partners/directory/partner/ambduu)
+- [LinkedIn](https://www.linkedin.com/in/germanjit-singh-sandhu)
+- [GitHub](https://github.com/ambduu)
+
+## Key pages
+
+- [Home](https://codebrew.pt/): overview of Germanjit's Shopify and Shopify Plus work
+- [Shopify developer in Portugal](https://codebrew.pt/shopify-developer-portugal.html): working with a Portugal-based Shopify developer on Lisbon time
+- [Programador Shopify em Portugal](https://codebrew.pt/programador-shopify-portugal.html): the same page in European Portuguese
+- [Hire a Shopify developer](https://codebrew.pt/hire-shopify-developer.html): engagement models, process and what clients get
+- [Shopify Plus](https://codebrew.pt/shopify-plus.html): Checkout UI extensions, Shopify Functions and B2B
+- [Custom themes](https://codebrew.pt/themes.html): Online Store 2.0 themes built from Figma
+- [Apps and back end](https://codebrew.pt/apps.html): custom and public apps, headless builds, subscriptions and integrations
+- [Shopify CRO](https://codebrew.pt/shopify-cro.html): conversion audits, A/B testing, product page, cart and checkout fixes
+- [Shopify speed optimization](https://codebrew.pt/shopify-speed-optimization.html): Core Web Vitals, theme performance and app clean-up
+- [Speed and launch](https://codebrew.pt/launch.html): performance work, Git and Shopify CLI releases, post-launch support
+- [All stores](https://codebrew.pt/stores.html): live Shopify and Shopify Plus stores he has worked on

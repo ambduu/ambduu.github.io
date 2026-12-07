@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>checkout.liquid Migration to Checkout UI Extensions (Shopify Plus) · codebrew</title>
+<meta name="description" content="A practical checkout.liquid migration guide for Shopify Plus: map old customizations to Checkout UI Extensions, Shopify Functions and web pixels, then build, test and launch.">
+<meta name="author" content="Germanjit Singh Sandhu">
+<link rel="canonical" href="https://codebrew.pt/blog/checkout-extensibility-migration.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://codebrew.pt/blog/checkout-extensibility-migration.html">
+<meta property="og:title" content="Migrating from checkout.liquid to Checkout UI Extensions: a practical guide for Shopify Plus stores"><meta property="og:description" content="Map old checkout.liquid customizations to Checkout UI Extensions, Shopify Functions and web pixels, then build, test and launch.">
+<meta property="og:image" content="https://codebrew.pt/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-07"><meta property="article:author" content="https://codebrew.pt/">
+<meta name="theme-color" content="#110d09">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://codebrew.pt/blog/checkout-extensibility-migration.html#article", "headline": "Migrating from checkout.liquid to Checkout UI Extensions: a practical guide for Shopify Plus stores", "description": "A practical checkout.liquid migration guide for Shopify Plus: map old customizations to Checkout UI Extensions, Shopify Functions and web pixels, then build, test and launch.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "url": "https://codebrew.pt/blog/checkout-extensibility-migration.html", "mainEntityOfPage": "https://codebrew.pt/blog/checkout-extensibility-migration.html", "image": "https://codebrew.pt/assets/og.jpg", "keywords": ["checkout.liquid migration", "checkout UI extensions", "Shopify Plus", "Shopify Functions", "checkout extensibility"], "author": {"@type": "Person", "name": "Germanjit Singh Sandhu", "url": "https://codebrew.pt/"}, "publisher": {"@id": "https://codebrew.pt/#codebrew"}, "isPartOf": {"@id": "https://codebrew.pt/blog/#blog"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://codebrew.pt/"}, {"@type": "ListItem", "position": 2, "name": "Notes from the brewhouse", "item": "https://codebrew.pt/blog/"}, {"@type": "ListItem", "position": 3, "name": "checkout.liquid to Checkout UI Extensions", "item": "https://codebrew.pt/blog/checkout-extensibility-migration.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Rye&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.page-head.post h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; }
+.byline { font-size: 14px; color: var(--muted); margin-top: 22px; }
+.byline b { color: var(--fg); font-weight: 600; }
+.copy > section { min-width: 0; }
+.copy .tldr { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.copy .tldr p:last-child, .copy .tldr ul:last-child { margin-bottom: 0; }
+.copy code { font-family: var(--mono, ui-monospace, monospace); font-size: .9em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.copy pre { max-width: 100%; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; font-size: 13.5px; line-height: 1.55; }
+.copy pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.copy .tbl { max-width: 100%; overflow-x: auto; margin: 0 0 16px; }
+.copy table { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 15px; }
+.copy th, .copy td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.copy th { font-weight: 600; color: var(--fg); }
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("brew-theme")||"dark"}catch(e){}try{var _p=sessionStorage.getItem("brew-pour")||sessionStorage.getItem("brew-return");if(_p){var _c=(JSON.parse(_p).color)||"#e9a22a";document.documentElement.classList.add("pouring");document.documentElement.style.setProperty("--pour-c",_c)}}catch(e){}</script>
+</head>
+<body id="top">
+<main id="main">
+  <header class="page-head post shell">
+    <div class="ph-text">
+      <span class="eyebrow mono rv">Notes from the brewhouse · Shopify Plus · Checkout</span>
+      <h1 data-split>Migrating from checkout.liquid to Checkout UI Extensions: a practical guide for Shopify Plus stores</h1>
+      <p class="byline rv" style="--d:.2s">By <b>Germanjit Singh Sandhu</b>, Shopify Plus partner, Portugal · Published <time datetime="2026-12-07">7 December 2026</time></p>
+    </div>
+  </header>
+  <article class="shell copy">
+    <section>
+      <span class="kick mono">TL;DR</span>
+      <h2>The short version</h2>
+      <div class="tldr">
+        <p><strong>checkout.liquid no longer runs on any Shopify checkout page.</strong> Customizations now live in three places: <strong>Checkout UI Extensions</strong> for anything the buyer sees, <strong>Shopify Functions</strong> for discount, delivery, payment and validation logic, and <strong>web pixels</strong> for tracking. Branding is handled in the checkout editor and, on Plus, the Checkout Branding API.</p>
+        <p>A good migration is an inventory first and a build second: list every old customization, map each one to its replacement (or drop it), rebuild, test in a draft checkout, then publish and compare conversion against the old baseline.</p>
+      </div>
+    </section>
+    <section>
+      <span class="kick mono">Where things stand</span>
+      <h2>The deadlines have passed. Here is what that means</h2>
+      <p>If you are reading this in late 2026, the question is no longer "when do we have to migrate?" but "what did we lose, and how do we rebuild it properly?" The key dates, from Shopify's own sources:</p>
+      <ul>
+        <li><strong>13 August 2024:</strong> checkout.liquid stopped working on the Information, Shipping and Payment pages. Shopify's changelog says checkouts that weren't upgraded in time would be <a href="https://changelog.shopify.com/posts/the-checkout-liquid-theme-file-is-being-deprecated" rel="noopener">automatically upgraded to an un-customized, out-of-the-box checkout</a>.</li>
+        <li><strong>28 August 2025</strong> (Plus) and <strong>26 August 2026</strong> (all other plans): script tags on the Order status page were sunset, according to <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/order-status" rel="noopener">Shopify's order status script tag guide</a>. Once a store's date passes, those customizations stop working.</li>
+        <li><strong>15 April 2026:</strong> Shopify Scripts could no longer be edited or published, and on <strong>30 June 2026</strong> they <a href="https://shopify.dev/changelog/shopify-scripts-will-be-deprecated-on-june-30-2026" rel="noopener">stopped executing entirely</a>. Their replacement is Shopify Functions.</li>
+      </ul>
+      <p>So many Plus stores are now running a checkout that was upgraded on time but in a hurry, or one that was auto-upgraded and quietly lost its trust badges, gift messages, delivery-date pickers, tiered discounts or tracking. This guide covers both cases: a planned migration and a post-deadline rebuild.</p>
+    </section>
+    <section>
+      <span class="kick mono">The map</span>
+      <h2>What replaces what</h2>
+      <p>The biggest mental shift: in checkout.liquid you edited a page. In checkout extensibility you plug small, sandboxed pieces into a page Shopify owns and keeps upgrade-safe.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Old approach</th><th>Replacement</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Custom HTML/JS blocks in checkout.liquid</td><td><a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest" rel="noopener">Checkout UI Extensions</a></td><td>Information, Shipping and Payment step extensions need Shopify Plus.</td></tr>
+          <tr><td>Custom CSS, fonts, colours</td><td>Checkout editor plus the <a href="https://shopify.dev/docs/apps/build/checkout/styling" rel="noopener">Checkout Branding API</a></td><td>The Branding API is Plus-only; you can't style individual pages separately.</td></tr>
+          <tr><td>Line item, shipping and payment Scripts</td><td><a href="https://shopify.dev/docs/api/functions" rel="noopener">Shopify Functions</a></td><td>Discount, Delivery Customization and Payment Customization APIs.</td></tr>
+          <tr><td>JavaScript form validation</td><td>Cart and Checkout Validation Function</td><td>Runs server-side, so it can't be bypassed by disabling JS.</td></tr>
+          <tr><td>Additional scripts, tracking tags</td><td><a href="https://shopify.dev/docs/apps/build/marketing-analytics/pixels" rel="noopener">Web pixels</a></td><td>App pixels preferred; custom pixels as a fallback.</td></tr>
+          <tr><td>Thank you / Order status scripts</td><td>Thank you page targets and customer account UI extensions</td><td>Available on all plans, not just Plus.</td></tr>
+        </tbody>
+      </table></div>
+      <p>One plan detail that catches teams out: per Shopify's Functions docs, stores on any plan can use public App Store apps that contain functions, but <strong>only Shopify Plus stores can use custom apps containing Function APIs</strong>. That is a strong argument for Plus if your discount or shipping rules are genuinely unique.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 1</span>
+      <h2>Inventory every old customization</h2>
+      <p>Don't start in code. Start with a spreadsheet with one row per customization, and these columns: what it does, which page it was on, who asked for it, whether anyone still needs it, and its replacement.</p>
+      <ul>
+        <li><strong>The old checkout.liquid file.</strong> If the store was auto-upgraded, look for it in a duplicated or unpublished theme, your theme's Git history, or an old theme download.</li>
+        <li><strong>Scripts.</strong> List every line item, shipping and payment script that used to run, with the business rule in plain words ("buy 3, get the cheapest free"; "hide cash on delivery above €500").</li>
+        <li><strong>Additional scripts and pixels.</strong> Shopify's <a href="https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/upgrade-thank-you-order-status/additional-scripts" rel="noopener">guide to reviewing additional scripts</a> splits them into tracking and analytics versus page customizations, which is a useful way to sort your list.</li>
+        <li><strong>Checkout apps.</strong> Note which apps already ship checkout extensibility blocks; often the replacement is just adding an app block in the editor.</li>
+      </ul>
+      <p>Expect to drop a fair share of rows. Old checkouts accumulate customizations nobody remembers asking for, and the native checkout already handles many of them.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 2</span>
+      <h2>Choose: settings, an app, or custom code</h2>
+      <p>For each remaining row, take the cheapest option that works, in this order:</p>
+      <ol>
+        <li><strong>Native setting.</strong> Checkout editor options, branding and Shopify's built-in features.</li>
+        <li><strong>An existing app</strong> with checkout extensibility support: reviews, upsells, gift messages, delivery dates.</li>
+        <li><strong>A custom app</strong> with your own Checkout UI Extensions and Functions, for rules that are specific to your business.</li>
+      </ol>
+      <p>Custom code earns its place when the logic is your competitive edge or when three apps would each load code for one small job.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 3</span>
+      <h2>Build the Checkout UI Extension</h2>
+      <p>Checkout UI Extensions live inside an app. Create one with Shopify CLI (<code>shopify app init</code>), then add an extension with <code>shopify app generate extension</code> and pick the checkout UI template. At the time of writing, the <a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest" rel="noopener">latest API version is 2026-10</a>, and extensions are written with Preact and Polaris web components such as <code>s-banner</code>, <code>s-stack</code> and <code>s-text</code>.</p>
+      <h3>Configuration</h3>
+      <pre><code>api_version = "2026-10"
+
+[[extensions]]
+name = "Delivery note"
+handle = "delivery-note"
+type = "ui_extension"
+
+[[extensions.targeting]]
+target = "purchase.checkout.block.render"
+module = "./src/Checkout.jsx"</code></pre>
+      <h3>A minimal extension</h3>
+      <pre><code>import '@shopify/ui-extensions/preact';
+import {render} from 'preact';
+
+export default async () =&gt; {
+  render(&lt;Extension /&gt;, document.body);
+};
+
+function Extension() {
+  return (
+    &lt;s-banner heading="Delivery note"&gt;
+      &lt;s-text&gt;Replace this with the message your team agreed on.&lt;/s-text&gt;
+    &lt;/s-banner&gt;
+  );
+}</code></pre>
+      <h3>Targets, capabilities and limits</h3>
+      <ul>
+        <li><strong>Block targets</strong> such as <code>purchase.checkout.block.render</code> and <code>purchase.thank-you.block.render</code> let merchants place the extension in the checkout editor. <strong>Static targets</strong> render at fixed points, like before the action buttons or after the cart lines.</li>
+        <li><strong>Capabilities</strong> are declared in <code>shopify.extension.toml</code>: <code>api_access</code> for Storefront API queries, <code>network_access</code> for external calls, and <code>block_progress</code> if the extension must be able to stop the buyer moving forward.</li>
+        <li><strong>Bundle size:</strong> from API version 2025-10, each extension is limited to <a href="https://shopify.dev/docs/apps/build/app-extensions/optimize-bundle-size" rel="noopener">64 KB after Brotli compression</a>. Keep one feature per extension, prefer <code>fetch</code> over heavy HTTP libraries and move data into metafields.</li>
+        <li><strong>Metafields changed in 2026-04:</strong> cart metafields are read through <code>shopify.appMetafields</code> and written with <code>shopify.applyMetafieldChange</code>; the older hooks are deprecated. See the <a href="https://shopify.dev/docs/api/checkout-ui-extensions/latest/upgrading-to-2026-04" rel="noopener">2026-04 upgrade notes</a> if you're porting an older extension.</li>
+      </ul>
+    </section>
+    <section>
+      <span class="kick mono">Step 4</span>
+      <h2>Move the logic into Shopify Functions</h2>
+      <p>Anything that changes prices, shipping options or payment methods belongs in a Function, not in UI code. Functions run on Shopify's infrastructure as part of the cart and checkout, so they apply in every checkout layout, including Shop Pay.</p>
+      <ul>
+        <li><strong>Discount Function:</strong> tiered, bundle and customer-tag pricing that used to be line item Scripts.</li>
+        <li><strong>Delivery Customization:</strong> rename, reorder or hide shipping rates, for example hiding express delivery for bulky items.</li>
+        <li><strong>Payment Customization:</strong> hide or reorder payment methods by order value, country or customer.</li>
+        <li><strong>Cart and Checkout Validation:</strong> block checkout with a clear message when an order breaks a rule, like quantity limits.</li>
+      </ul>
+      <p>Write each rule as a test case before you build it ("cart with 3 items from collection X gets 10% off the cheapest"). Those cases become your QA script in step 6.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 5</span>
+      <h2>Rebuild tracking with web pixels</h2>
+      <p>Tracking is where silent losses happen: orders keep coming in, but ad platforms stop seeing conversions. Shopify's recommended order is to install the platform's <strong>app pixel</strong> where one exists, fall back to a <strong>custom pixel</strong> in Customer events only if not, test that events arrive, then deactivate the old script so you don't count purchases twice.</p>
+      <p>Two things to expect. First, pixels run in a sandbox: app pixels run in a web worker with no DOM access, and custom pixels run in an iframe. Second, pixels respect customer consent, so you may see fewer events than before. That is the pixel working as designed, not a bug. If you use a custom domain, Shopify also advises moving your customer account domain to a subdomain of your store domain so pixels and consent work on the Order status page.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 6</span>
+      <h2>Test in a draft checkout</h2>
+      <ul>
+        <li>Run <code>shopify app dev</code> and preview block extensions in different positions with the <code>placement-reference</code> parameter, as described in <a href="https://shopify.dev/docs/apps/build/checkout/test-checkout-ui-extensions" rel="noopener">Shopify's testing guide</a>.</li>
+        <li>In the checkout editor, test both one-page and three-page layouts, and preview Shop Pay if your extension is enabled there.</li>
+        <li>Walk every Function test case with real carts: discount stacking, free-shipping thresholds, countries, B2B customers.</li>
+        <li>Place test orders and confirm each pixel event lands in the right platform exactly once.</li>
+        <li>Repeat the whole run on a real phone, not just a resized desktop browser.</li>
+      </ul>
+    </section>
+    <section>
+      <span class="kick mono">Step 7</span>
+      <h2>Launch and measure</h2>
+      <p>Publish during a quiet trading window, never right before a sale. Before you do, note your baseline in Shopify's <a href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/behaviour-reports" rel="noopener">conversion rate breakdown report</a>: sessions that reached checkout and sessions that completed it. Compare the same period length afterwards, keeping in mind that seasonality and campaigns move these numbers too.</p>
+      <h3>Pitfalls I see most often</h3>
+      <ul>
+        <li>Rebuilding every old customization one-to-one instead of asking whether it is still needed.</li>
+        <li>Putting pricing logic in a UI extension, where it is only cosmetic, instead of in a Function.</li>
+        <li>Leaving old tracking scripts active next to new pixels, which double-counts purchases.</li>
+        <li>Shipping a single "mega extension" that breaks the bundle limit, instead of small, focused ones.</li>
+      </ul>
+    </section>
+    <section>
+      <span class="kick mono">Order up</span>
+      <h2>Need a hand with your Plus checkout?</h2>
+      <p>I'm Germanjit, a Shopify Plus developer based in Portugal, building Shopify stores since 2015. I can audit what your checkout lost in the upgrade and rebuild it with Checkout UI Extensions and Shopify Functions. Read more about my <a href="https://codebrew.pt/shopify-plus.html">Shopify Plus work</a> or how to <a href="https://codebrew.pt/hire-shopify-developer.html">hire a Shopify developer</a>.</p>
+      <div class="cta-row"><a class="btn" href="https://codebrew.pt/#tram">Get in touch <span class="badge"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn ghost" href="https://codebrew.pt/shopify-plus.html">Shopify Plus services</a></div>
+    </section>
+  </article>
+  <nav class="shell related" aria-label="More from the brewhouse">
+    <span class="mono muted">More from the brewhouse</span>
+    <ul><li><a class="chip" href="index.html">All notes</a></li><li><a class="chip" href="shopify-cro-checklist.html">Shopify CRO checklist</a></li><li><a class="chip" href="../shopify-plus.html">Shopify Plus</a></li><li><a class="chip" href="../shopify-cro.html">Shopify CRO</a></li><li><a class="chip" href="../apps.html">Apps &amp; back end</a></li><li><a class="chip" href="../hire-shopify-developer.html">Hire a Shopify developer</a></li></ul>
+  </nav>
+</main>
+<a class="back" href="../index.html">&larr; Back to the brewhouse (home)</a>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/Flip.min.js" defer></script>
+<script src="../assets/vendor/Draggable.min.js" defer></script>
+<script src="../assets/vendor/Physics2DPlugin.min.js" defer></script>
+<script src="../assets/vendor/CustomEase.min.js" defer></script>
+<script src="../assets/vendor/CustomWiggle.min.js" defer></script>
+<script src="../assets/vendor/SplitText.min.js" defer></script>
+<script src="../assets/fun.js" defer></script>
+<script src="blog.js" defer></script>
+</body>
+</html>
