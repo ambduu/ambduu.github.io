@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce to Shopify Migration: Step-by-Step Guide · codebrew</title>
+<meta name="description" content="A practical WooCommerce to Shopify migration guide: what moves with Shopify's free Store Migration app, what needs a third-party app, URL redirects, customer accounts, testing and launch day.">
+<meta name="author" content="Germanjit Singh Sandhu">
+<link rel="canonical" href="https://codebrew.pt/blog/woocommerce-to-shopify-migration.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://codebrew.pt/blog/woocommerce-to-shopify-migration.html">
+<meta property="og:title" content="Migrating from WooCommerce to Shopify: a step-by-step guide that keeps your SEO and customers"><meta property="og:description" content="What moves with Shopify's Store Migration app, what needs a third-party app, how to map URLs to redirects, and how to launch without losing rankings or customers.">
+<meta property="og:image" content="https://codebrew.pt/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-07"><meta property="article:author" content="https://codebrew.pt/">
+<meta name="theme-color" content="#110d09">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://codebrew.pt/blog/woocommerce-to-shopify-migration.html#article", "headline": "Migrating from WooCommerce to Shopify: a step-by-step guide that keeps your SEO and customers", "description": "A practical WooCommerce to Shopify migration guide: what moves with Shopify's free Store Migration app, what needs a third-party app, URL redirects, customer accounts, testing and launch day.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "url": "https://codebrew.pt/blog/woocommerce-to-shopify-migration.html", "mainEntityOfPage": "https://codebrew.pt/blog/woocommerce-to-shopify-migration.html", "image": "https://codebrew.pt/assets/og.jpg", "keywords": ["WooCommerce to Shopify migration", "migrate WooCommerce to Shopify", "Shopify Store Migration app", "Shopify URL redirects", "replatforming to Shopify"], "author": {"@type": "Person", "name": "Germanjit Singh Sandhu", "url": "https://codebrew.pt/"}, "publisher": {"@id": "https://codebrew.pt/#codebrew"}, "isPartOf": {"@id": "https://codebrew.pt/blog/#blog"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://codebrew.pt/"}, {"@type": "ListItem", "position": 2, "name": "Notes from the brewhouse", "item": "https://codebrew.pt/blog/"}, {"@type": "ListItem", "position": 3, "name": "WooCommerce to Shopify migration", "item": "https://codebrew.pt/blog/woocommerce-to-shopify-migration.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Rye&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.page-head.post h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; }
+.byline { font-size: 14px; color: var(--muted); margin-top: 22px; }
+.byline b { color: var(--fg); font-weight: 600; }
+.copy > section { min-width: 0; }
+.copy .tldr { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.copy .tldr p:last-child, .copy .tldr ul:last-child { margin-bottom: 0; }
+.copy code { font-family: var(--mono, ui-monospace, monospace); font-size: .9em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.copy pre { max-width: 100%; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; font-size: 13.5px; line-height: 1.55; }
+.copy pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.copy .tbl { max-width: 100%; overflow-x: auto; margin: 0 0 16px; }
+.copy table { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 15px; }
+.copy th, .copy td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.copy th { font-weight: 600; color: var(--fg); }
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("brew-theme")||"dark"}catch(e){}try{var _p=sessionStorage.getItem("brew-pour")||sessionStorage.getItem("brew-return");if(_p){var _c=(JSON.parse(_p).color)||"#e9a22a";document.documentElement.classList.add("pouring");document.documentElement.style.setProperty("--pour-c",_c)}}catch(e){}</script>
+</head>
+<body id="top">
+<main id="main">
+  <header class="page-head post shell">
+    <div class="ph-text">
+      <span class="eyebrow mono rv">Notes from the brewhouse · Migration · SEO</span>
+      <h1 data-split>Migrating from WooCommerce to Shopify: a step-by-step guide that keeps your SEO and customers</h1>
+      <p class="byline rv" style="--d:.2s">By <b>Germanjit Singh Sandhu</b>, Shopify Plus partner, Portugal · Published <time datetime="2026-12-07">7 December 2026</time></p>
+    </div>
+  </header>
+  <article class="shell copy">
+    <section>
+      <span class="kick mono">TL;DR</span>
+      <h2>The short version</h2>
+      <div class="tldr">
+        <p><strong>Products and customers move with Shopify's free Store Migration app or a CSV import. Orders, coupons, reviews, blog posts and pages do not</strong>; they need a third-party migration app or a manual rebuild. Customer passwords never move.</p>
+        <p>The part that decides whether you keep your Google traffic is the <strong>URL map</strong>: WooCommerce and Shopify use different URL patterns, so every old product, category and post URL needs a 301 redirect to its new home. Build the map before launch, import it as a CSV, test it, then switch the domain.</p>
+      </div>
+    </section>
+    <section>
+      <span class="kick mono">Before you start</span>
+      <h2>Decide what moves, and how</h2>
+      <p>Shopify's own <a href="https://help.shopify.com/en/manual/migrating-to-shopify/migrating-from-woocommerce" rel="noopener">WooCommerce migration guide</a> opens with this step, and it's the right place to start. Write down every type of data in your WooCommerce store and pick a route for each one:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Data</th><th>Route</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Products and variants</td><td><a href="https://apps.shopify.com/store-migration" rel="noopener">Shopify Store Migration app</a> or <a href="https://help.shopify.com/en/manual/products/import-export/using-csv" rel="noopener">product CSV</a></td><td>Products import as drafts. Products with more than three options come in without variants.</td></tr>
+          <tr><td>Customers</td><td>Store Migration app or <a href="https://help.shopify.com/en/manual/customers/import-export-customers" rel="noopener">customer CSV</a></td><td>Passwords are not migrated. The CSV must match Shopify's headers exactly.</td></tr>
+          <tr><td>Order history</td><td>Third-party migration app</td><td>Can't be imported by CSV. Import after products and customers so orders link up.</td></tr>
+          <tr><td>Coupons</td><td>Rebuild as <a href="https://help.shopify.com/en/manual/discounts" rel="noopener">Shopify discounts</a> or use an app</td><td>A good moment to retire old codes nobody uses.</td></tr>
+          <tr><td>Reviews</td><td>Review app with a WooCommerce importer</td><td>Not part of the WooCommerce product export.</td></tr>
+          <tr><td>Blog posts and pages</td><td>Manual or third-party app</td><td>Also not in the product export. Keep the text, update internal links.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Shopify's guide names Matrixify, LitExtension and Ablestar's WooCommerce Importer for the data its own app can't move. Pick one tool for the whole job where you can, so you're not reconciling IDs between three imports.</p>
+      <p>Two more decisions belong here. First, <strong>what you won't migrate</strong>: discontinued products, test customers, plugins nobody remembers installing. Second, <strong>which WooCommerce plugins do real work</strong> (subscriptions, product add-ons, B2B pricing, bookings). Each one needs a Shopify app, a native feature or custom code, and that list sets the size of the project more than the product count does.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 1</span>
+      <h2>Export and clean the product data</h2>
+      <p>WooCommerce's product export gives you a CSV, but it doesn't line up with Shopify's columns. The Shopify guide lists the main conversions:</p>
+      <ul>
+        <li><strong>Variations become rows.</strong> Shopify's CSV puts each variant on its own row under the same handle.</li>
+        <li><strong>Weights convert to grams</strong> in the variant weight column.</li>
+        <li><strong>Categories become tags</strong>, which you then use to build automated collections.</li>
+        <li><strong>Sale dates don't carry over.</strong> If you have scheduled sales, note them and set them up again in Shopify.</li>
+        <li><strong>Inventory columns</strong> in the sample template only work for a single location. Multi-location stock needs a separate inventory import.</li>
+      </ul>
+      <p>Images are pulled from their URLs during the import, so the WooCommerce site has to stay online until the import is finished. Don't cancel the old hosting early.</p>
+      <p>While the data is open in a spreadsheet, fix it. Migrations are the cheapest time to clean up product titles, fill in missing SKUs and barcodes, write proper alt text and move spec tables out of description HTML and into <a href="https://help.shopify.com/en/manual/custom-data/metafields/using-metafields" rel="noopener">metafields</a>, where the theme can show them consistently.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 2</span>
+      <h2>Import products, then check them</h2>
+      <p>Import into a fresh Shopify store and leave "publish to all sales channels" unchecked, so nothing goes live by accident. Then check a sample by hand: a simple product, a product with many variants, one with a sale price, one with lots of images. Look for:</p>
+      <ul>
+        <li>variants that collapsed into a single product (usually the three-option limit);</li>
+        <li>HTML in descriptions that broke, especially shortcodes from WordPress page builders, which Shopify won't render;</li>
+        <li>missing images, wrong image order, prices with tax added twice.</li>
+      </ul>
+      <p>Then build collections. Automated collections based on tags or product type need far less upkeep than manual ones.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 3</span>
+      <h2>Move customers and orders</h2>
+      <p>Customer passwords can't be exported from WooCommerce in a form Shopify can use, so every customer gets a new login. How painful that is depends on which account system you turn on. With Shopify's <a href="https://help.shopify.com/en/manual/customers/customer-accounts" rel="noopener">customer accounts</a> (the newer version), customers sign in with their email and a one-time code, so there's no password to reset. With legacy accounts, each customer has to set a new password through an account invite.</p>
+      <p>Two cautions. Check which customers agreed to email marketing and import that consent accurately; don't mark everyone as subscribed. And if you send account invites, send them after launch, from the new domain, with a short note explaining the move.</p>
+      <p>Order history goes in last, after products and customers exist, so each order can attach to the right customer and product. Old orders are mainly for customer service and lifetime-value reporting. Agree how far back you really need them.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 4</span>
+      <h2>Build the URL map and redirects</h2>
+      <p>This is where most migrations lose organic traffic. WooCommerce and Shopify structure URLs differently, and Shopify's patterns are fixed:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Page</th><th>Typical WooCommerce URL</th><th>Shopify URL</th></tr></thead>
+        <tbody>
+          <tr><td>Product</td><td><code>/product/blue-mug/</code></td><td><code>/products/blue-mug</code></td></tr>
+          <tr><td>Category</td><td><code>/product-category/mugs/</code></td><td><code>/collections/mugs</code></td></tr>
+          <tr><td>Page</td><td><code>/about/</code></td><td><code>/pages/about</code></td></tr>
+          <tr><td>Blog post</td><td><code>/2025/03/brewing-guide/</code> or <code>/brewing-guide/</code></td><td><code>/blogs/news/brewing-guide</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Your WordPress permalink settings decide the left column, so check them rather than assuming. To build the map:</p>
+      <ol>
+        <li>Crawl the old site and export every indexable URL. Add URLs from Google Search Console's performance report and your backlinks, which can include pages the crawler can't reach.</li>
+        <li>Match each old URL to a new one. Keep the same slug as the Shopify handle wherever possible; it makes matching close to automatic.</li>
+        <li>For products you aren't migrating, redirect to the closest collection, not to the homepage.</li>
+        <li>Import the result as a CSV under <strong>Content › Menus › URL redirects › Import</strong>, following <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect" rel="noopener">Shopify's URL redirect guide</a>.</li>
+      </ol>
+      <p>Things that catch people out, all from that same guide:</p>
+      <ul>
+        <li><strong>Redirects only fire on broken URLs.</strong> If a path still loads a real page in Shopify, the redirect is ignored.</li>
+        <li><strong>Some paths can't be redirected</strong>, including <code>/cart</code>, <code>/orders</code>, <code>/apps</code>, <code>/products</code> and <code>/collections</code>.</li>
+        <li><strong>URLs with query strings</strong> and tag-filtered collection URLs may not redirect reliably. WooCommerce sites with <code>?p=123</code> style links need extra thought.</li>
+        <li><strong>There's a cap</strong>: 100,000 redirects per store, or 20,000,000 on Shopify Plus. Most stores are nowhere near it, but large catalogues with years of variant URLs should count first.</li>
+      </ul>
+      <p>Google's own guidance on <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noopener">site moves with URL changes</a> is worth reading before launch day: keep the redirects in place long term, update internal links and submit the new sitemap.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 5</span>
+      <h2>Theme, settings and the bits WooCommerce plugins used to do</h2>
+      <p>With the data in, build the storefront. An Online Store 2.0 theme with sections and blocks lets the team edit pages without a developer, which is often one of the reasons for leaving WordPress in the first place. If you're going custom, see how I approach <a href="../themes.html">custom Shopify themes</a>.</p>
+      <p>Then work through the settings Shopify's guide lists: shipping zones and rates, taxes, payment providers and staff accounts. For each WooCommerce plugin on your list from the start, confirm its replacement is installed and configured. Copy over the SEO titles and meta descriptions, as well, which may live in a WordPress SEO plugin rather than in the product export.</p>
+      <p>Tracking also has to be rebuilt. Google Analytics, ad pixels and consent tools on WordPress were usually script tags in the theme; on Shopify, checkout tracking runs through the Customer Events and web pixel system. The <a href="checkout-extensibility-migration.html">checkout extensibility guide</a> explains how that works if you're on Plus.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 6</span>
+      <h2>Test like a customer, then like Google</h2>
+      <p>Before the domain switch, run real flows on the Shopify store using <a href="https://help.shopify.com/en/manual/checkout-settings/test-orders" rel="noopener">test orders</a>:</p>
+      <ul>
+        <li>buy a simple product, a variant product and a discounted one; check tax, shipping and the confirmation email;</li>
+        <li>log in as an imported customer and confirm their order history shows;</li>
+        <li>test every redirect in your map with a script or crawler and fix anything that 404s or chains through several hops;</li>
+        <li>run PageSpeed Insights on the homepage, a collection and a product page so you have a baseline (my <a href="../shopify-speed-optimization.html">speed optimization notes</a> cover what to fix first).</li>
+      </ul>
+    </section>
+    <section>
+      <span class="kick mono">Step 7</span>
+      <h2>Launch day and the weeks after</h2>
+      <ol>
+        <li><strong>Freeze changes</strong> on WooCommerce and do a final delta import of new orders and customers since the first import.</li>
+        <li><strong>Point the domain</strong> to Shopify and set it as primary, so the old <code>myshopify.com</code> address and any www/non-www variants redirect to one canonical host.</li>
+        <li><strong>Publish</strong> products to the online store and remove the storefront password.</li>
+        <li><strong>Submit the new sitemap</strong> (<code>/sitemap.xml</code>) in Google Search Console and watch the coverage and 404 reports daily for the first two weeks. Add redirects for anything you missed.</li>
+        <li><strong>Keep the WooCommerce database</strong> archived somewhere safe. You'll want it the first time someone asks about an order from three years ago.</li>
+      </ol>
+      <p>Expect some ranking movement for a few weeks while Google recrawls. A complete redirect map keeps that short. A missing one doesn't recover on its own.</p>
+      <h3>Mistakes I see most often</h3>
+      <ul>
+        <li>Redirecting every old URL to the homepage, which Google treats much like a 404.</li>
+        <li>Changing product slugs "while we're at it", which turns an easy URL map into a manual one.</li>
+        <li>Forgetting blog posts and image URLs that earn backlinks.</li>
+        <li>Cancelling WordPress hosting before image imports finish.</li>
+        <li>Launching without rebuilding the tracking, then losing a month of conversion data. My <a href="shopify-cro-checklist.html">Shopify CRO checklist</a> starts with tracking for this reason.</li>
+      </ul>
+    </section>
+    <section>
+      <span class="kick mono">Order up</span>
+      <h2>Planning a move from WooCommerce?</h2>
+      <p>I'm Germanjit, a Shopify and Shopify Plus developer based in Portugal, building Shopify stores since 2015. I can plan the data migration, build the redirect map, rebuild the theme and plugin features, and stay on for the weeks after launch. See how I work as a <a href="https://codebrew.pt/shopify-developer-portugal.html">Shopify developer in Portugal</a>, or read how to <a href="https://codebrew.pt/hire-shopify-developer.html">hire a Shopify developer</a>.</p>
+      <div class="cta-row"><a class="btn" href="https://codebrew.pt/#tram">Get in touch <span class="badge"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn ghost" href="https://codebrew.pt/hire-shopify-developer.html">Hire a Shopify developer</a></div>
+    </section>
+  </article>
+  <nav class="shell related" aria-label="More from the brewhouse">
+    <span class="mono muted">More from the brewhouse</span>
+    <ul><li><a class="chip" href="index.html">All notes</a></li><li><a class="chip" href="shopify-cro-checklist.html">Shopify CRO checklist</a></li><li><a class="chip" href="checkout-extensibility-migration.html">Checkout UI Extensions migration</a></li><li><a class="chip" href="../shopify-developer-portugal.html">Shopify developer in Portugal</a></li><li><a class="chip" href="../shopify-speed-optimization.html">Speed optimization</a></li><li><a class="chip" href="../themes.html">Custom themes</a></li><li><a class="chip" href="../hire-shopify-developer.html">Hire a Shopify developer</a></li></ul>
+  </nav>
+</main>
+<a class="back" href="../index.html">&larr; Back to the brewhouse (home)</a>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/Flip.min.js" defer></script>
+<script src="../assets/vendor/Draggable.min.js" defer></script>
+<script src="../assets/vendor/Physics2DPlugin.min.js" defer></script>
+<script src="../assets/vendor/CustomEase.min.js" defer></script>
+<script src="../assets/vendor/CustomWiggle.min.js" defer></script>
+<script src="../assets/vendor/SplitText.min.js" defer></script>
+<script src="../assets/fun.js" defer></script>
+<script src="blog.js" defer></script>
+</body>
+</html>
