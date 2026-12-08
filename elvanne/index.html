@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elvanne Shopify Theme Documentation · codebrew.pt</title>
+<meta name="description" content="Documentation for Elvanne, a Shopify theme for independent jewelry brands: setup, product metafields, the jeweller's tag, actual size, on the body, jeweller's tray, case index menu and build a stack.">
+<link rel="canonical" href="https://codebrew.pt/elvanne/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codebrew.pt/elvanne/">
+<meta property="og:title" content="Elvanne Shopify Theme Documentation"><meta property="og:description" content="Documentation for Elvanne, a Shopify theme for independent jewelry brands: setup, product metafields, the jeweller's tag, actual size, on the body, jeweller's tray, case index menu and build a stack.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fixed left table of contents beside one long reading column; stacks to a top index on phones. */
+:root {
+  --bg: #f6f5f0; --surface: #ffffff; --fg: #191a17; --muted: #5d6157; --line: #dcdcd2;
+  --accent: #5a6b2e; --accent-soft: #e7ebdb; --code-bg: #eeede5;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121310; --surface: #1b1c18; --fg: #ecece4; --muted: #a5a99b; --line: #2f312a;
+  --accent: #b4c77a; --accent-soft: #283019; --code-bg: #23251f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121310; --surface: #1b1c18; --fg: #ecece4; --muted: #a5a99b; --line: #2f312a;
+  --accent: #b4c77a; --accent-soft: #283019; --code-bg: #23251f; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.65 var(--font-body); margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code, kbd { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+.top { padding-block: 3rem 2.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; display: grid; gap: 1rem; }
+.brand { font: 800 clamp(2.6rem, 7vw, 4.6rem)/.95 var(--font-display); letter-spacing: -.02em; text-transform: uppercase; margin: 0; }
+.lede { max-width: 60ch; color: var(--muted); margin: 0; font-size: 1.05rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { font: 500 .78rem/1 var(--font-body); letter-spacing: .04em; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .75rem; background: var(--surface); }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.25rem); font-size: .9rem; }
+nav.toc p { font: 600 .72rem/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 .8rem; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+nav.toc a { display: block; color: var(--fg); text-decoration: none; padding: .3rem .6rem; border-radius: 6px; }
+nav.toc a:hover { background: var(--accent-soft); }
+
+main { min-width: 0; }
+section { padding-block: .5rem 2.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+section:last-child { border-bottom: 0; }
+h2 { font: 700 1.75rem/1.15 var(--font-display); letter-spacing: -.01em; margin: 0 0 1rem; text-wrap: balance; }
+h3 { font: 700 1.1rem/1.3 var(--font-display); margin: 2rem 0 .6rem; }
+p, li { max-width: 70ch; }
+ul, ol.steps { padding-inline-start: 1.25rem; }
+li { margin-block: .3rem; }
+ol.steps li::marker { font-weight: 600; color: var(--accent); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-block: 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: start; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .74rem/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--code-bg); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+
+.note { border-inline-start: 3px solid var(--accent); background: var(--accent-soft); padding: .9rem 1.1rem; border-radius: 0 8px 8px 0; margin-block: 1.2rem; }
+.note p { margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; margin-block: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+.card h4 { font: 700 1rem/1.3 var(--font-display); margin: 0 0 .3rem; }
+.card p { margin: 0; color: var(--muted); font-size: .92rem; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .2rem 1.1rem; margin-block: .6rem; }
+summary { cursor: pointer; font-weight: 600; padding-block: .75rem; }
+details p { margin-top: 0; }
+
+.search { display: flex; gap: .5rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1rem; max-width: 520px; }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: 400 1rem/1.2 var(--font-body); outline: none; }
+.search-count { color: var(--muted); font-size: .85rem; }
+.where { font: 500 .72rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-inline-start: .5rem; }
+.ref-item summary { display: flex; align-items: baseline; flex-wrap: wrap; }
+mark { background: var(--accent-soft); color: inherit; }
+.support { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+.support output { font: 500 1.05rem/1 var(--font-mono); user-select: all; }
+.btn { font: 600 .85rem/1 var(--font-body); background: var(--fg); color: var(--bg); border: 0; border-radius: 999px; padding: .65rem 1rem; cursor: pointer; }
+.status { color: var(--muted); font-size: .85rem; min-height: 1em; }
+
+.tag-sample { display: inline-block; font: 500 .8rem/1.4 var(--font-body); font-variant: small-caps; text-transform: lowercase; letter-spacing: .1em; border: 1px solid var(--line); background: var(--surface); border-radius: 4px 14px 14px 4px; padding: .45rem 1rem .45rem 1.6rem; position: relative; max-width: 100%; }
+.tag-sample::before { content: ""; position: absolute; left: .6rem; top: 50%; width: .4rem; height: .4rem; margin-top: -.2rem; border: 1px solid var(--muted); border-radius: 50%; }
+dl.facts { display: grid; gap: 0; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+dl.facts > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: .75rem .9rem; border-bottom: 1px solid var(--line); }
+dl.facts > div:last-child { border-bottom: 0; }
+dl.facts dt { font: 600 .74rem/1.6 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+dl.facts dd { margin: 0; max-width: 70ch; }
+nav.toc p ~ p { margin-top: 1.2rem; }
+nav.toc li { margin-block: 0; }
+@media (min-width: 861px) { nav.toc { max-height: calc(100vh - 2.5rem); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 1rem; } }
+h3 .where { vertical-align: middle; }
+@media (max-width: 560px) { dl.facts > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; } td:first-child { white-space: normal; } }
+
+@media (max-width: 560px) {
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { border-bottom: 1px solid var(--line); padding-block: .4rem; }
+  table.stack tr:last-child { border-bottom: 0; }
+  table.stack td { border: 0; padding: .3rem .9rem; }
+  table.stack td:not(:first-child)::before { content: attr(data-label); display: block; font: 600 .68rem/1.4 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  table.stack td:empty { display: none; }
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  nav.toc { position: static; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+  nav.toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.sitebar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding-block: 1rem; border-bottom: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.sitebar a { color: var(--fg); text-decoration: none; }
+.sitebar a:hover { color: var(--accent); }
+.sitebar .sb-right { margin-inline-start: auto; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sitebar" aria-label="Site"><a href="/">codebrew.pt</a><span aria-hidden="true">/</span><a href="/elvanne/" aria-current="page">Elvanne docs</a><a class="sb-right" href="/elvanne/support/">Support</a></nav>
+
+  <header class="top">
+    <h1 class="brand">Elvanne</h1>
+    <p class="lede">A Shopify theme for independent jewelry and accessories brands, built like a jeweller's loupe: pieces shown close up, at their true scale, and labelled like a jeweller's swing tag. This guide covers setup, the product data behind the jewelry features, every section and block, and the store settings that power them.</p>
+    <div class="meta">
+      <span class="chip">Version 2.0.0</span>
+      <span class="chip">Online Store 2.0</span>
+      <span class="chip">Preset: Elvanne</span>
+      <span class="chip">7 languages + right-to-left</span>
+    </div>
+    <label class="search" for="doc-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="doc-search" type="search" placeholder="Search the documentation" autocomplete="off" aria-describedby="search-count">
+      <span class="search-count" id="search-count" role="status"></span>
+    </label>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <p>Start here</p>
+      <ol>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#presets">The Elvanne preset</a></li>
+        <li><a href="#metafields">Product data</a></li>
+        <li><a href="#photography">Photographing jewelry</a></li>
+      </ol>
+      <p>Jewelry features</p>
+      <ol>
+        <li><a href="#jewellers-tag">Jeweller's tag</a></li>
+        <li><a href="#actual-size">Actual size</a></li>
+        <li><a href="#on-the-body">On the body</a></li>
+        <li><a href="#jewellers-tray">Jeweller's tray grid</a></li>
+        <li><a href="#case-index">Case index menu</a></li>
+        <li><a href="#build-a-stack">Build a stack</a></li>
+      </ol>
+      <p>Reference</p>
+      <ol>
+        <li><a href="#theme-settings">Theme settings</a></li>
+        <li><a href="#header-footer">Header &amp; footer</a></li>
+        <li><a href="#sections">Sections</a></li>
+        <li><a href="#section-reference">Section settings</a></li>
+        <li><a href="#product-page">Product page</a></li>
+        <li><a href="#collections-search">Collections &amp; search</a></li>
+        <li><a href="#cart">Cart</a></li>
+        <li><a href="#languages">Languages &amp; markets</a></li>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#images">Image sizes</a></li>
+        <li><a href="#performance">Speed, SEO &amp; accessibility</a></li>
+        <li><a href="#updating">Updating the theme</a></li>
+      </ol>
+      <p>Help</p>
+      <ol>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#support">Support &amp; contact</a></li>
+        <li><a href="#release-notes">Release notes</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="getting-started">
+        <h2>Getting started</h2>
+        <ol class="steps">
+          <li>In Shopify admin, go to <strong>Online Store → Themes</strong> and add Elvanne from the Theme Store.</li>
+          <li>Set up your <a href="#metafields">product data</a>: at least <code>elvanne.width_mm</code>, the real width of each piece in millimetres. It powers every true-scale feature.</li>
+          <li>Click <strong>Customize</strong>. Start with <strong>Theme settings</strong> (the paintbrush icon): upload your logo, then adjust colors and fonts.</li>
+          <li>Create your menus in <strong>Content → Menus</strong> and select them in the Header and Footer sections. Pick a <a href="#case-index">menu style</a> in the Header.</li>
+          <li>Install the free <strong>Shopify Search &amp; Discovery</strong> app to set up filters, complementary products and search synonyms (see <a href="#collections-search">Collections &amp; search</a>).</li>
+          <li>Preview on desktop and mobile with the device toggle at the top of the editor, then click <strong>Save</strong> and <strong>Publish</strong>.</li>
+        </ol>
+        <div class="note"><p>Settings that depend on another setting appear only when they apply. For example, the tray settings appear once <strong>Grid style</strong> is set to <em>Jeweller's tray</em>, and the animation options once animations are turned on.</p></div>
+      </section>
+
+      <section id="presets">
+        <h2>The Elvanne preset</h2>
+        <p>Elvanne ships with one preset, also named Elvanne, designed for jewelry and small accessories: an ivory and ink palette, Libre Caslon Text headings, generous white space and close-up product media. Its home page leads with a slideshow and featured pieces, followed by a featured product, a Build a stack section and editorial storytelling.</p>
+        <div class="grid">
+          <div class="card"><h4>Palette</h4><p>Ivory backgrounds and ink text, with an optional dark mode and a light/dark toggle.</p></div>
+          <div class="card"><h4>Type</h4><p>Libre Caslon Text for headings, a quiet body font, and small-caps jeweller's tags.</p></div>
+          <div class="card"><h4>Navigation</h4><p>Case index menu style, with trays of pieces at true relative scale.</p></div>
+        </div>
+        <p>Every color, font and section can be changed in the theme editor. Changing them never removes a feature.</p>
+      </section>
+
+      <section id="metafields">
+        <h2>Product data (metafields)</h2>
+        <p>Elvanne's jewelry features read a few product metafields in the <code>elvanne</code> namespace. Every one is optional: a feature hides itself when its data is missing, so you can start with a handful of products and fill in the rest over time.</p>
+        <div class="note"><p><strong><code>elvanne.width_mm</code> is the one to fill in first.</strong> The real width (or diameter) of the piece in millimetres powers true scale everywhere: the Actual size view, On the body, the Jeweller's tray grid and the Case index trays.</p></div>
+        <div class="table-wrap"><table class="stack">
+          <thead><tr><th>Metafield</th><th>Type</th><th>Product / variant</th><th>Used by</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Metafield"><code>elvanne.width_mm</code></td><td data-label="Type">Decimal</td><td data-label="Product / variant">Both</td><td data-label="Used by">Real width or diameter in mm, for example <code>17.3</code>. Required for <a href="#actual-size">Actual size</a>; powers <a href="#on-the-body">On the body</a>, the <a href="#jewellers-tray">Jeweller's tray</a> and <a href="#case-index">Case index</a> trays.</td></tr>
+            <tr><td data-label="Metafield"><code>elvanne.material</code></td><td data-label="Type">Single line text</td><td data-label="Product / variant">Both</td><td data-label="Used by"><a href="#jewellers-tag">Jeweller's tag</a>, for example <code>18K gold vermeil</code>.</td></tr>
+            <tr><td data-label="Metafield"><code>elvanne.weight</code></td><td data-label="Type">Weight, or single line text</td><td data-label="Product / variant">Both</td><td data-label="Used by">Jeweller's tag. A Weight shows value and unit (<code>1.4 g</code>); text shows as written.</td></tr>
+            <tr><td data-label="Metafield"><code>elvanne.stone</code></td><td data-label="Type">Single line text</td><td data-label="Product / variant">Both</td><td data-label="Used by">Jeweller's tag, for example <code>Moonstone</code>.</td></tr>
+            <tr><td data-label="Metafield"><code>elvanne.origin</code></td><td data-label="Type">Single line text</td><td data-label="Product / variant">Both</td><td data-label="Used by">Jeweller's tag, shown as "Made in …". Enter the place only, for example <code>Porto</code>.</td></tr>
+            <tr><td data-label="Metafield"><code>elvanne.size_label</code></td><td data-label="Type">Single line text</td><td data-label="Product / variant">Both</td><td data-label="Used by">Actual size: shown next to the button and in the dialog, for example <code>Ø 17.3 mm · size 7</code>.</td></tr>
+            <tr><td data-label="Metafield"><code>elvanne.length_mm</code></td><td data-label="Type">Decimal</td><td data-label="Product / variant">Both</td><td data-label="Used by">On the body: chain length for necklaces and bracelets (for example <code>450</code>), drop length for earrings.</td></tr>
+            <tr><td data-label="Metafield"><code>elvanne.placement</code></td><td data-label="Type">Single line text</td><td data-label="Product / variant">Both</td><td data-label="Used by">On the body: <code>ear-lobe</code>, <code>ear-helix</code>, <code>finger</code>, <code>wrist</code> or <code>neck</code>.</td></tr>
+            <tr><td data-label="Metafield"><code>elvanne.cutout_image</code></td><td data-label="Type">File (images only)</td><td data-label="Product / variant">Both</td><td data-label="Used by">On the body: a transparent PNG of the piece, cropped to its edges.</td></tr>
+          </tbody>
+        </table></div>
+        <p>"Both" means you can create the definition for products and for variants. A variant's value wins over the product's, one value at a time, and the product page updates when the shopper picks another variant. Product cards and Build a stack use the product's values for the jeweller's tag.</p>
+
+        <h3 id="product-data-setup">Set up product data</h3>
+        <ol class="steps">
+          <li>In Shopify admin, go to <strong>Settings → Custom data → Products</strong> and click <strong>Add definition</strong>.</li>
+          <li>Enter a name (for example "Width (mm)"), then set <strong>Namespace and key</strong> to exactly <code>elvanne.width_mm</code>.</li>
+          <li>Choose the type from the table above (Decimal for <code>width_mm</code>) and click <strong>Save</strong>.</li>
+          <li>Repeat for the other fields you want to use. To store different values per variant (ring sizes, chain lengths, silver and gold versions), create the same definitions under <strong>Settings → Custom data → Variants</strong>.</li>
+          <li>Open a product. The new fields appear in the <strong>Metafields</strong> card at the bottom of the page. Fill them in and save.</li>
+        </ol>
+        <p>For a large catalogue, fill in values for many products at once with the bulk editor (select products, click <strong>Bulk edit</strong> and add the metafield columns), or with metafield columns in a product CSV import. Definitions can also be created in bulk with a metafields app or the Admin API.</p>
+        <ul>
+          <li>Measure the piece itself, not the packaging: earrings at the stud, hoop or drop width; rings at the outer diameter; pendants at the pendant width; bangles at the diameter.</li>
+          <li>If <code>elvanne.material</code> or <code>elvanne.stone</code> is empty, the jeweller's tag uses Shopify's category metafields <em>Jewelry material</em> and <em>Gemstone</em> when the product's category has them.</li>
+        </ul>
+
+        <h3 id="other-metafields">Other metafields</h3>
+        <p>These are read by general product blocks. Blocks that use a metafield let you pick a different one in the editor.</p>
+        <div class="table-wrap"><table class="stack">
+          <thead><tr><th>Metafield</th><th>Type</th><th>Used by</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Metafield"><code>custom.badge</code></td><td data-label="Type">Single line text (or list)</td><td data-label="Used by">Custom badges on product cards and the product page. Tags starting with <code>badge:</code> also work, for example <code>badge:New</code>.</td></tr>
+            <tr><td data-label="Metafield"><code>custom.siblings</code></td><td data-label="Type">List of product references</td><td data-label="Used by">Sibling products block.</td></tr>
+            <tr><td data-label="Metafield"><code>custom.color_name</code></td><td data-label="Type">Single line text</td><td data-label="Used by">Label for each sibling product (optional).</td></tr>
+            <tr><td data-label="Metafield"><code>custom.size_chart</code></td><td data-label="Type">Page reference or rich text</td><td data-label="Used by">Size chart block (ring sizes, chain lengths).</td></tr>
+            <tr><td data-label="Metafield"><code>custom.specifications</code></td><td data-label="Type">Rich text or multi-line text</td><td data-label="Used by">Specifications block.</td></tr>
+            <tr><td data-label="Metafield"><code>custom.ingredients</code></td><td data-label="Type">Rich text or multi-line text</td><td data-label="Used by">Ingredients &amp; nutrition block.</td></tr>
+            <tr><td data-label="Metafield"><code>custom.nutrition</code></td><td data-label="Type">Multi-line text (Label: value)</td><td data-label="Used by">Nutrition table.</td></tr>
+            <tr><td data-label="Metafield"><code>custom.usage</code></td><td data-label="Type">Rich text or multi-line text</td><td data-label="Used by">How to use block, for example care instructions.</td></tr>
+            <tr><td data-label="Metafield"><code>reviews.rating</code></td><td data-label="Type">Set by your review app</td><td data-label="Used by">Stars on product cards and the Rating block.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="photography">
+        <h2>Photographing jewelry for Elvanne</h2>
+        <p>True-scale features compare pieces with each other, so they work best when every product photo is framed the same way. A simple, repeatable setup is enough:</p>
+        <ul>
+          <li><strong>Plain background.</strong> Shoot on white, or remove the background to transparent. The Jeweller's tray blends white backgrounds into the tray color.</li>
+          <li><strong>Same distance, same lens.</strong> Fix the camera on a stand at one height and zoom, so a 10 mm stud and a 10 mm pendant take up the same space in the frame.</li>
+          <li><strong>Piece centred, straight on.</strong> Shoot from directly above or in front, with the piece in the middle and no props in the first image.</li>
+          <li><strong>Square crops.</strong> Crop the first image square (1:1) around the centre, with the same margin for every product.</li>
+          <li><strong>Note how much of the frame the piece fills.</strong> Use that percentage for <strong>Piece width in image</strong> in the Actual size block (60% by default).</li>
+          <li><strong>Cutouts for On the body.</strong> Export a transparent PNG cropped tight to the piece's edges, as it looks when worn (a hoop seen from the front, a ring from above), and upload it to <code>elvanne.cutout_image</code>.</li>
+          <li>Keep worn and lifestyle shots for later images in the gallery, and for the Build a stack <strong>Worn image</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="jewellers-tag">
+        <h2>Jeweller's tag</h2>
+        <p>A small-caps spec line styled like a swing tag, built from your product data. Empty values are skipped, and the tag doesn't show when all four are empty.</p>
+        <p class="tag-sample" aria-label="Example jeweller's tag">18K gold vermeil · 1.4 g · Moonstone · Made in Porto</p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd>Product page: add the <strong>Jeweller's tag</strong> block to <strong>Product information</strong>. Product cards: <strong>Theme settings → Product cards → Show jeweller's tag</strong>. Cart drawer and cart page: always shown under each line item. Also shown in Jeweller's tray grids, Case index trays and Build a stack.</dd></div>
+          <div><dt>Data</dt><dd><code>elvanne.material</code>, <code>elvanne.weight</code>, <code>elvanne.stone</code>, <code>elvanne.origin</code> (product or variant).</dd></div>
+          <div><dt>Style</dt><dd><strong>Theme settings → Typography → Jeweller's tag font</strong>: Body or Heading.</dd></div>
+        </dl>
+        <h3>Tips</h3>
+        <ul>
+          <li>Keep each value short. The tag reads best at three or four values on one line.</li>
+          <li>Write origin as a place ("Porto", "Jaipur"). The theme adds "Made in" in the shopper's language.</li>
+          <li>Use variant values when metal changes by variant, so the tag updates when the shopper picks gold or silver.</li>
+        </ul>
+      </section>
+
+      <section id="actual-size">
+        <h2>Actual size</h2>
+        <p>Adds a <strong>View at actual size</strong> button to the product page. It opens a dialog that shows the piece at its real width on screen, with a millimetre rule and a text equivalent such as "Shown at actual size: 17.3 mm wide".</p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd>Add the <strong>Actual size</strong> block to <strong>Product information</strong>.</dd></div>
+          <div><dt>Data</dt><dd><code>elvanne.width_mm</code> (required: without it the button doesn't show). Optional <code>elvanne.size_label</code>. Both can be set per variant; the button updates when the shopper picks another variant.</dd></div>
+          <div><dt>Settings</dt><dd><strong>Image</strong>: leave empty to use the selected variant's image, or pick a dedicated straight-on photo on a plain background. <strong>Piece width in image</strong> (default 60%): how much of the image's width the piece fills.</dd></div>
+        </dl>
+        <h3>Calibration</h3>
+        <p>Pieces are drawn in CSS millimetres, which are close to real size on most desktop screens but can be off on phones and tablets. The dialog says so and offers <strong>Calibrate</strong>: the shopper holds a bank card (85.6 mm wide) flat against the screen and moves a slider until the dashed outline matches. The result is saved in that browser only.</p>
+        <h3>Tips</h3>
+        <ul>
+          <li><strong>Piece width in image</strong> controls the accuracy. If the ring fills 60% of the photo's width, leave it at 60. Consistent framing lets one value work for every product.</li>
+          <li>A square, centred photo on white gives the cleanest result.</li>
+        </ul>
+      </section>
+
+      <section id="on-the-body">
+        <h2>On the body</h2>
+        <p>Draws the piece on a fine line drawing of where it's worn, at true proportion: an ear in profile (earlobe or upper ear), the back of a hand (ring finger), a wrist, or the neck and collarbones. A caption says the same in words, for example "A 6 mm stud shown on an average earlobe". Proportions are based on average adult measurements, and the block says so.</p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd>Add the <strong>On the body</strong> block to <strong>Product information</strong>.</dd></div>
+          <div><dt>Data</dt><dd><code>elvanne.width_mm</code>, <code>elvanne.length_mm</code>, <code>elvanne.placement</code> and optionally <code>elvanne.cutout_image</code> (product or variant).</dd></div>
+          <div><dt>Settings</dt><dd><strong>Heading</strong>, <strong>Show caption</strong>, <strong>Outline weight</strong> (Hairline, Fine, Regular), <strong>Piece</strong>, <strong>Hoop earring words</strong>, and the keyword lists under <strong>Placement by product type</strong>.</dd></div>
+        </dl>
+        <h3>Which measurement to enter</h3>
+        <p>Width goes in <code>elvanne.width_mm</code> and length in <code>elvanne.length_mm</code>, both in millimetres.</p>
+        <div class="table-wrap"><table class="stack">
+          <thead><tr><th>Placement</th><th>Width</th><th>Length</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Placement">Earlobe, upper ear</td><td data-label="Width">Required: stud, hoop or drop width.</td><td data-label="Length">Drop length, top to bottom. Longer than the width means it's drawn as a drop.</td></tr>
+            <tr><td data-label="Placement">Finger</td><td data-label="Width">Ring diameter.</td><td data-label="Length">Not used.</td></tr>
+            <tr><td data-label="Placement">Wrist</td><td data-label="Width">Band width, or a bangle's diameter.</td><td data-label="Length">Bracelet length. A bracelet needs a length or a width.</td></tr>
+            <tr><td data-label="Placement">Neck</td><td data-label="Width">Pendant width (optional).</td><td data-label="Length">Chain length, for example <code>450</code>. Dashed 40, 45 and 50 cm reference chains always show.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Placement and keyword fallbacks</h3>
+        <p>Set <code>elvanne.placement</code> to <code>ear-lobe</code>, <code>ear-helix</code>, <code>finger</code>, <code>wrist</code> or <code>neck</code>. Without it, the product type and category are matched against the block's keyword lists, top to bottom: <strong>Upper ear (helix)</strong> (ear cuff, helix, cartilage), <strong>Earlobe</strong> (earring, stud, hoop, huggie), <strong>Finger</strong> (ring), <strong>Wrist</strong> (bracelet, bangle, cuff), <strong>Neck</strong> (necklace, pendant, choker, chain). Products that match nothing don't show the block. Earrings whose title, type or tags contain a <strong>Hoop earring words</strong> entry are drawn as hoops.</p>
+        <h3>Tips</h3>
+        <ul>
+          <li><strong>Piece</strong>: <em>Cutout image, else a drawn mark</em> (default) uses your cutout PNG when set; <em>Cutout image, else the product photo in a circle</em> falls back to the product photo; <em>Drawn mark only</em> never uses an image.</li>
+          <li>Add words in your store's language to the keyword lists if your product types aren't in English.</li>
+          <li>The drawing is hidden from screen readers; the caption is its description. Turning off <strong>Show caption</strong> keeps it for screen readers.</li>
+        </ul>
+      </section>
+
+      <section id="jewellers-tray">
+        <h2>Jeweller's tray grid</h2>
+        <p>A grid style that lays products in equal compartments, like a jeweller's tray, and scales each piece by its real width relative to the widest piece in view. A 6 mm stud next to a 40 mm hoop is drawn at 6/40 of the hoop's size. This is relative scale, so it needs no calibration. The jeweller's tag always shows under each piece.</p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd><strong>Product grid</strong> (collection pages), <strong>Search results</strong> and <strong>Featured collection</strong>: set <strong>Grid style</strong> to <em>Jeweller's tray</em>. In Featured collection, <strong>Layout</strong> must be <em>Grid</em>.</dd></div>
+          <div><dt>Data</dt><dd><code>elvanne.width_mm</code> on each product (or its first available variant).</dd></div>
+          <div><dt>Settings</dt><dd><strong>Largest piece fills (%) of a compartment</strong> (default 80); <strong>Pieces without a width fill (%)</strong> (default 55); <strong>Let shoppers switch between Shown to scale and Shown large</strong> (remembered in their browser); <strong>Image background</strong>: <em>Blend into the tray</em> or <em>As photographed</em>.</dd></div>
+        </dl>
+        <h3>Tips</h3>
+        <ul>
+          <li>Small pieces never shrink below 12% of a compartment, so studs stay visible next to large hoops.</li>
+          <li>Pieces without a width aren't scaled. Fill in <code>width_mm</code> for the whole collection for a convincing tray.</li>
+          <li><em>Blend into the tray</em> suits photos on white and applies in light color schemes only; dark schemes always show photos as they are.</li>
+          <li>The tray hides the second image on hover and card slideshows, and uses two columns on phones.</li>
+          <li>With Load more or infinite scroll, a wider piece on a later page rescales the pieces already shown. With page numbers, each page is scaled on its own.</li>
+          <li>Scaling assumes every product photo is framed the same way: see <a href="#photography">Photographing jewelry</a>.</li>
+        </ul>
+      </section>
+
+      <section id="case-index">
+        <h2>Case index menu</h2>
+        <p>A header menu style modelled on the index card of a jeweller's case. The logo sits on the left and an <strong>Index</strong> button opens a numbered panel of your top-level menu items. On desktop, hovering or focusing an item shows its child links and, for a collection, a tray of its first pieces at true relative scale with a millimetre scale bar and the hovered piece's jeweller's tag. On phones the panel is a full-height sheet and items expand in place.</p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd><strong>Header</strong> section → <strong>Menu style</strong> → <em>Case index: numbered panel with true-scale trays</em>. The other options are <em>Mega menu with images</em> and <em>Simple dropdown</em>.</dd></div>
+          <div><dt>Settings</dt><dd><strong>Pieces per tray</strong> (1 to 6, default 6).</dd></div>
+          <div><dt>Data</dt><dd><code>elvanne.width_mm</code> on the first products of each linked collection.</dd></div>
+        </dl>
+        <h3>Menu structure tips</h3>
+        <ul>
+          <li>Top-level items that link to a collection show a tray. Link them to collections such as Earrings, Rings and Necklaces rather than to pages.</li>
+          <li>Child links appear beside the tray, followed by a "View all" link to the top-level item.</li>
+          <li>Six to nine top-level items keep the index easy to scan. Items without children or a collection are plain links.</li>
+          <li>Sort each collection so its best pieces come first: the tray shows the first pieces in the collection's order.</li>
+          <li>With Case index, the logo is always on the left, and Mega menu image blocks and the mobile menu promo aren't used.</li>
+        </ul>
+      </section>
+
+      <section id="build-a-stack">
+        <h2>Build a stack</h2>
+        <p>A section for pieces made to be worn together, such as an ear stack or layered necklaces. It shows a worn image next to the pieces; shoppers can leave a piece out, change its variant, or swap it for an alternative, then add the whole stack to the cart with one button.</p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd><strong>Add section → Build a stack</strong>, on any page with an editable template.</dd></div>
+          <div><dt>Blocks</dt><dd>Up to five <strong>Piece</strong> blocks. Each has a <strong>Product</strong> (its first available variant is preselected) and optional <strong>Alternatives</strong> (up to four products shoppers can swap in).</dd></div>
+          <div><dt>Settings</dt><dd>Eyebrow, Heading, Text, <strong>Worn image</strong>, Mobile image, Image position on desktop, Button label, <strong>Show stack total</strong>, <strong>Stack discount note</strong>.</dd></div>
+        </dl>
+        <div class="note"><p><strong>Stack discount note</strong> is display only. It doesn't change prices. Create the discount itself in <strong>Discounts</strong> (for example an automatic discount) and describe it in the note.</p></div>
+        <h3>Tips</h3>
+        <ul>
+          <li>The total updates as shoppers include, exclude, swap or change pieces. Sold-out pieces and products that require a subscription can't be added.</li>
+          <li>If only some pieces can be added, the section says how many were added and why.</li>
+          <li>Use a worn photo that shows all the pieces together; add a separate portrait <strong>Mobile image</strong> for phones.</li>
+        </ul>
+      </section>
+
+      <section id="theme-settings">
+        <h2>Theme settings</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Group</th><th>What it controls</th></tr></thead>
+          <tbody>
+            <tr><td>Logo</td><td>Logo, a logo for dark mode, desktop logo width and the favicon.</td></tr>
+            <tr><td>Colors</td><td>Light and dark mode color schemes, the default mode, and the light/dark toggle in the header. Every section has a Color scheme setting.</td></tr>
+            <tr><td>Typography</td><td>Heading and body fonts, sizes, letter spacing, uppercase headings, and <strong>Jeweller's tag font</strong> (Body or Heading).</td></tr>
+            <tr><td>Layout</td><td>Page width, corner radius, button corner radius, space between sections, the back-to-top button.</td></tr>
+            <tr><td>Animations</td><td>Motion level, hero intro, word-by-word headings, fade and wipe reveals, parallax, counters, scroll progress, magnetic buttons, image tilt, the "View" cursor, fly-to-cart and page transitions. All motion respects the shopper's "reduce motion" system setting.</td></tr>
+            <tr><td>Product cards</td><td>Style, image ratio, second image on hover, vendor, quick add, quick view, color swatches, star ratings, <strong>Show jeweller's tag</strong> and sale badge style.</td></tr>
+            <tr><td>Cart</td><td>Drawer or page, cart note, discount code field, gift wrap, free-shipping goal, cart suggestions, express checkout buttons in the drawer, installments, trust row and payment icons.</td></tr>
+            <tr><td>Search</td><td>Predictive search: products, collections, pages and articles, plus recent and popular searches, trending products and quick links.</td></tr>
+            <tr><td>Country &amp; language</td><td>Country flags in the selectors.</td></tr>
+            <tr><td>Social media</td><td>Links to your social profiles, used in the footer and header.</td></tr>
+            <tr><td>Search engines &amp; AI</td><td>Structured data options for search engines and AI shopping assistants.</td></tr>
+            <tr><td>Currency format</td><td>Show currency codes next to prices.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="header-footer">
+        <h2>Header &amp; footer</h2>
+        <h3>Header</h3>
+        <ul>
+          <li><strong>Menu</strong> and <strong>Menu style</strong>: <em>Mega menu with images</em>, <em>Simple dropdown</em> or <a href="#case-index"><em>Case index</em></a>. With Case index, set <strong>Pieces per tray</strong>.</li>
+          <li><strong>Mega menu image</strong> blocks: add a promo image under any top-level menu item. On mobile, the same promo appears inside that item's submenu.</li>
+          <li><strong>Transparent over home page hero</strong>, <strong>Text and icons over the home page hero</strong> and <strong>Sticky header</strong>.</li>
+          <li>With the mega menu or dropdown, the mobile menu opens nested levels as sliding panels with a Back button, and shows account, search and country/language links at the bottom.</li>
+        </ul>
+        <h3>Footer</h3>
+        <ul>
+          <li>Blocks: <strong>Brand + newsletter</strong>, <strong>Menu</strong> and <strong>Text</strong>.</li>
+          <li>Separate toggles for the country/region and language selectors. The country list gets a search box when you sell to more than 8 countries.</li>
+          <li><strong>Show policy links</strong> lists the policies you've written in <strong>Settings → Policies</strong>.</li>
+          <li>Payment icons, Follow on Shop and an optional oversized wordmark.</li>
+        </ul>
+        <h3>Announcement bar</h3>
+        <p>Rotating announcements, a free-shipping progress block and a countdown block, with optional country and language selectors.</p>
+      </section>
+
+      <section id="sections">
+        <h2>Sections</h2>
+        <p>Add these from <strong>Add section</strong> on any page that uses an editable template.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Section</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td>Hero</td><td>Opening image or video with heading and buttons. Optional intro animation.</td></tr>
+            <tr><td>Slideshow</td><td>Several hero slides with auto-rotate and progress bar.</td></tr>
+            <tr><td>Image banner</td><td>Full-width image with text box and parallax option.</td></tr>
+            <tr><td>Video</td><td>Shopify-hosted, YouTube or Vimeo video with cover image and text overlay.</td></tr>
+            <tr><td>Featured collection</td><td>Product grid or carousel, or a <a href="#jewellers-tray">Jeweller's tray</a>; add <em>Collection tab</em> blocks to switch between collections.</td></tr>
+            <tr><td>Build a stack</td><td>Pieces worn together, added to the cart in one click. See <a href="#build-a-stack">Build a stack</a>.</td></tr>
+            <tr><td>Featured product</td><td>One product with gallery, variants and buy buttons anywhere on the site.</td></tr>
+            <tr><td>Collection list</td><td>Collection tiles with images.</td></tr>
+            <tr><td>Media grid</td><td>Editorial grid of image tiles with titles and links.</td></tr>
+            <tr><td>Shop the look / Shop the look carousel</td><td>Worn or lifestyle images with product hotspots.</td></tr>
+            <tr><td>Images with text scroll</td><td>Step-by-step story where the image changes as each step scrolls into view, for example how a piece is made.</td></tr>
+            <tr><td>Image with text / Multi-media with text</td><td>Image and copy side by side; the multi-media version layers two images.</td></tr>
+            <tr><td>Multicolumn / Text with icons</td><td>Feature columns or a trust bar (materials, shipping, returns, guarantees).</td></tr>
+            <tr><td>Rich text</td><td>Headings, statements, text and buttons.</td></tr>
+            <tr><td>Testimonials</td><td>Customer quotes with star rating.</td></tr>
+            <tr><td>Timeline</td><td>Brand history or process by year or step.</td></tr>
+            <tr><td>FAQ</td><td>Questions grouped by category, with optional FAQ structured data and a contact card.</td></tr>
+            <tr><td>Social image grid</td><td>A grid of social images with your handle and links.</td></tr>
+            <tr><td>Blog posts</td><td>Latest articles from a blog.</td></tr>
+            <tr><td>Recently viewed</td><td>Products the shopper viewed recently (stored in their browser).</td></tr>
+            <tr><td>Store locator</td><td>Your shops or stockists with search, filters, opening hours and an optional map (OpenStreetMap). Stores come from blocks or a metaobject.</td></tr>
+            <tr><td>Newsletter / Newsletter popup</td><td>Email sign-up inline or as a popup with delay and frequency settings.</td></tr>
+            <tr><td>Contact form</td><td>Build your own form from field blocks: text, email, phone, message, dropdown, checkbox and radio, each with its own label and required setting.</td></tr>
+            <tr><td>Promo popup</td><td>A promotion with image, text, button and optional discount code (copy or apply automatically). Opens after a delay, a scroll depth or when the shopper is about to leave; choose which pages it shows on and how often.</td></tr>
+            <tr><td>Custom Liquid / Apps</td><td>Your own code or app blocks.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="section-reference">
+        <h2>Section settings</h2>
+        <p>Every section's settings and blocks. Open a section to see what you can change. Sections marked "Add section" can go on any page; the others are part of a specific page template.</p>
+<div class="ref" id="section-ref">
+<details class="ref-item" data-search="404 page show search box heading collections show products collection products to show "><summary>404 page <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Show search box, Heading, Collections, Show products, Collection, Products to show. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="announcement bar rotate every show country/currency selector show language selector announcement free shipping progress countdown"><summary>Announcement bar <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Rotate every, Show country/currency selector, Show language selector. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Announcement, Free shipping progress, Countdown.</p>
+</details>
+<details class="ref-item" data-search="blog post show author "><summary>Blog post <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Show author. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="blog posts heading blog posts to show mobile layout "><summary>Blog posts <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Heading, Blog, Posts to show, Mobile layout. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="blog posts  "><summary>Blog posts <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="build a stack eyebrow heading text worn image mobile image image position on desktop button label show stack total stack discount note piece"><summary>Build a stack <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Text, Worn image, Mobile image, Image position on desktop, Button label, Show stack total, Stack discount note. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Piece.</p>
+</details>
+<details class="ref-item" data-search="cart  custom liquid"><summary>Cart <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Custom Liquid.</p>
+</details>
+<details class="ref-item" data-search="collection banner image custom image mobile image height image overlay opacity text position show breadcrumbs include &quot;collections&quot; in breadcrumbs eyebrow title size show collection description show product count title when no collection "><summary>Collection banner <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Image, Custom image, Mobile image, Height, Image overlay opacity, Text position, Show breadcrumbs, Include &quot;Collections&quot; in breadcrumbs, Eyebrow, Title size, Show collection description, Show product count, Title when no collection. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="collection list heading columns on desktop mobile layout image ratio title position collection"><summary>Collection list <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Heading, Columns on desktop, Mobile layout, Image ratio, Title position. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Collection.</p>
+</details>
+<details class="ref-item" data-search="collections list page heading sort collections by "><summary>Collections list page <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Heading, Sort collections by. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="contact form heading text button label success message text field email phone text area dropdown checkbox radio buttons"><summary>Contact form <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Heading, Text, Button label, Success message. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Text field, Email, Phone, Text area, Dropdown, Checkbox, Radio buttons.</p>
+</details>
+<details class="ref-item" data-search="faq eyebrow heading text layout open the first question allow several answers open at once add faq structured data icon button label button link category heading question"><summary>FAQ <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Text, Layout, Open the first question, Allow several answers open at once, Add FAQ structured data, Icon, Button label, Button link. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Category heading, Question.</p>
+</details>
+<details class="ref-item" data-search="featured collection eyebrow heading collection products to show columns on desktop layout mobile layout heading alignment show image slideshow on cards grid style largest piece fills (%) of a compartment pieces without a width fill (%) let shoppers switch between shown to scale and shown large image background collection tab"><summary>Featured collection <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Collection, Products to show, Columns on desktop, Layout, Mobile layout, Heading alignment, Show image slideshow on cards, Grid style, Largest piece fills (%) of a compartment, Pieces without a width fill (%), Let shoppers switch between Shown to scale and Shown large, Image background. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Collection tab.</p>
+</details>
+<details class="ref-item" data-search="featured product product gallery image position on desktop image width on desktop image ratio title size show vendor show product rating show short description description length (words) variant picker style show swatches for color options show quantity selector show dynamic checkout buttons show &quot;view details&quot; link custom liquid"><summary>Featured product <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Product, Gallery, Image position on desktop, Image width on desktop, Image ratio, Title size, Show vendor, Show product rating, Show short description, Description length (words), Variant picker style, Show swatches for color options, Show quantity selector, Show dynamic checkout buttons, Show &quot;View details&quot; link. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Custom Liquid.</p>
+</details>
+<details class="ref-item" data-search="footer show oversized wordmark wordmark text show country/region selector show language selector show policy links enable follow on shop show payment icons brand + newsletter menu text"><summary>Footer <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Show oversized wordmark, Wordmark text, Show country/region selector, Show language selector, Show policy links, Enable Follow on Shop, Show payment icons. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Brand + newsletter, Menu, Text.</p>
+</details>
+<details class="ref-item" data-search="header menu menu style logo position pieces per tray sticky header transparent over home page hero text and icons over the home page hero show country/currency selector in header icons show language selector in header icons show country/language selectors in mobile menu collection image heading link mega menu image"><summary>Header <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Menu, Menu style, Logo position, Pieces per tray, Sticky header, Transparent over home page hero, Text and icons over the home page hero, Show country/currency selector in header icons, Show language selector in header icons, Show country/language selectors in mobile menu, Collection, Image, Heading, Link. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Mega menu image.</p>
+</details>
+<details class="ref-item" data-search="hero image mobile image video layout height content position mobile content position image overlay overlay style text color over media eyebrow heading heading size heading style content width text button label button link second button label second button link show scroll cue "><summary>Hero <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Image, Mobile image, Video, Layout, Height, Content position, Mobile content position, Image overlay, Overlay style, Text color over media, Eyebrow, Heading, Heading size, Heading style, Content width, Text, Button label, Button link, Second button label, Second button link, Show scroll cue. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="image banner image mobile image height full width parallax image image overlay overlay style content position content width text alignment text box text color over image eyebrow heading heading size heading style text first button label first button link first button style second button label second button link second button style "><summary>Image banner <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Image, Mobile image, Height, Full width, Parallax image, Image overlay, Overlay style, Content position, Content width, Text alignment, Text box, Text color over image, Eyebrow, Heading, Heading size, Heading style, Text, First button label, First button link, First button style, Second button label, Second button link, Second button style. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="image with text image mobile image image position image ratio parallax image eyebrow heading text button label button link "><summary>Image with text <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Image, Mobile image, Image position, Image ratio, Parallax image, Eyebrow, Heading, Text, Button label, Button link. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="images with text scroll eyebrow heading image position image ratio show step numbers show progress counter step"><summary>Images with text scroll <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Image position, Image ratio, Show step numbers, Show progress counter. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Step.</p>
+</details>
+<details class="ref-item" data-search="media grid eyebrow heading link label link desktop layout tile height title position image overlay zoom image on hover mobile layout tile"><summary>Media grid <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Link label, Link, Desktop layout, Tile height, Title position, Image overlay, Zoom image on hover, Mobile layout. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Tile.</p>
+</details>
+<details class="ref-item" data-search="multi-media with text back image front image images position image ratio front image offset parallax between images eyebrow heading heading size text button label button link button style text vertical alignment "><summary>Multi-media with text <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Back image, Front image, Images position, Image ratio, Front image offset, Parallax between images, Eyebrow, Heading, Heading size, Text, Button label, Button link, Button style, Text vertical alignment. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="multicolumn heading columns on desktop columns on mobile image ratio alignment column"><summary>Multicolumn <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Heading, Columns on desktop, Columns on mobile, Image ratio, Alignment. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Column.</p>
+</details>
+<details class="ref-item" data-search="newsletter eyebrow heading text "><summary>Newsletter <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Text. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="newsletter popup show popup delay show again after (days) show on mobile image image position eyebrow heading text button label small print "><summary>Newsletter popup <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Show popup, Delay, Show again after (days), Show on mobile, Image, Image position, Eyebrow, Heading, Text, Button label, Small print. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="page  "><summary>Page <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="password page heading "><summary>Password page <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Heading. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="product grid show collection header show collection image show collection description products per page columns on desktop columns on mobile let shoppers change the grid density enable filtering and sorting filter layout on desktop pagination show image slideshow on cards grid style largest piece fills (%) of a compartment pieces without a width fill (%) let shoppers switch between shown to scale and shown large image background show collection navigation menu show collection images promo tile custom liquid"><summary>Product grid <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Show collection header, Show collection image, Show collection description, Products per page, Columns on desktop, Columns on mobile, Let shoppers change the grid density, Enable filtering and sorting, Filter layout on desktop, Pagination, Show image slideshow on cards, Grid style, Largest piece fills (%) of a compartment, Pieces without a width fill (%), Let shoppers switch between Shown to scale and Shown large, Image background, Show collection navigation, Menu, Show collection images. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Promo tile, Custom Liquid.</p>
+</details>
+<details class="ref-item" data-search="product information desktop gallery thumbnails show breadcrumbs show sticky add-to-cart bar on scroll image zoom show only the selected variant&#x27;s images vendor title price variant picker inventory status sku jeweller&#x27;s tag actual size on the body buy buttons pre-order message ingredients &amp; nutrition how to use description text icons with text collapsible tab disclosures share custom liquid rating feature badges more info drawer countdown timer free shipping progress size chart specifications tabs complementary products sibling products delivery estimate custom text field"><summary>Product information <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Desktop gallery, Thumbnails, Show breadcrumbs, Show sticky add-to-cart bar on scroll, Image zoom, Show only the selected variant&#x27;s images. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Vendor, Title, Price, Variant picker, Inventory status, SKU, Jeweller&#x27;s tag, Actual size, On the body, Buy buttons, Pre-order message, Ingredients &amp; nutrition, How to use, Description, Text, Icons with text, Collapsible tab, Disclosures, Share, Custom Liquid, Rating, Feature badges, More info drawer, Countdown timer, Free shipping progress, Size chart, Specifications, Tabs, Complementary products, Sibling products, Delivery estimate, Custom text field.</p>
+</details>
+<details class="ref-item" data-search="promo popup show popup trigger delay scroll depth show on touch devices after a delay touch device delay show again after (days) hide for signed-in customers pages home page product pages collection pages cart page pages, blogs and articles image image position eyebrow heading text discount code apply the code when the button is clicked button label button link small print "><summary>Promo popup <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Show popup, Trigger, Delay, Scroll depth, Show on touch devices after a delay, Touch device delay, Show again after (days), Hide for signed-in customers, Pages, Home page, Product pages, Collection pages, Cart page, Pages, blogs and articles, Image, Image position, Eyebrow, Heading, Text, Discount code, Apply the code when the button is clicked, Button label, Button link, Small print. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="recently viewed heading maximum products columns on desktop "><summary>Recently viewed <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Heading, Maximum products, Columns on desktop. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="related products heading maximum products columns on desktop show image slideshow on cards "><summary>Related products <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Heading, Maximum products, Columns on desktop, Show image slideshow on cards. Plus color scheme and vertical spacing.</p>
+</details>
+<details class="ref-item" data-search="rich text alignment eyebrow big statement heading text button"><summary>Rich text <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Alignment. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Eyebrow, Big statement, Heading, Text, Button.</p>
+</details>
+<details class="ref-item" data-search="search results results per page enable filtering and sorting filter layout on desktop pagination show image slideshow on cards grid style largest piece fills (%) of a compartment pieces without a width fill (%) let shoppers switch between shown to scale and shown large image background collections heading collections products heading products products to show custom liquid"><summary>Search results <span class="where">Built into its page</span></summary>
+<p><strong>Settings:</strong> Results per page, Enable filtering and sorting, Filter layout on desktop, Pagination, Show image slideshow on cards, Grid style, Largest piece fills (%) of a compartment, Pieces without a width fill (%), Let shoppers switch between Shown to scale and Shown large, Image background, Collections heading, Collections, Products heading, Products, Products to show. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Custom Liquid.</p>
+</details>
+<details class="ref-item" data-search="shop the look heading image mobile image desktop image ratio full width product hotspot"><summary>Shop the look <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Heading, Image, Mobile image, Desktop image ratio, Full width. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Product hotspot.</p>
+</details>
+<details class="ref-item" data-search="shop the look carousel eyebrow heading image ratio image position on desktop show hotspots show vendor look"><summary>Shop the look carousel <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Image ratio, Image position on desktop, Show hotspots, Show vendor. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Look.</p>
+</details>
+<details class="ref-item" data-search="slideshow height transition auto-rotate slides change slides every show progress bar and slide counter show scroll down button heading size heading style slide"><summary>Slideshow <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Height, Transition, Auto-rotate slides, Change slides every, Show progress bar and slide counter, Show scroll down button, Heading size, Heading style. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Slide.</p>
+</details>
+<details class="ref-item" data-search="social image grid eyebrow heading handle handle link heading alignment images per row on desktop mobile layout spacing between images full width image"><summary>Social image grid <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Handle, Handle link, Heading alignment, Images per row on desktop, Mobile layout, Spacing between images, Full width. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Image.</p>
+</details>
+<details class="ref-item" data-search="store locator eyebrow heading text store source metaobject type store time zone show search show tag filters show use my location distance unit show map map provider load interactive map map zoom height on desktop map position on desktop map background image show store images show opening hours show phone and email directions open in add store structured data store"><summary>Store locator <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Text, Store source, Metaobject type, Store time zone, Show search, Show tag filters, Show Use my location, Distance unit, Show map, Map provider, Load interactive map, Map zoom, Height on desktop, Map position on desktop, Map background image, Show store images, Show opening hours, Show phone and email, Directions open in, Add store structured data. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Store.</p>
+</details>
+<details class="ref-item" data-search="testimonials heading testimonial"><summary>Testimonials <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Heading. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Testimonial.</p>
+</details>
+<details class="ref-item" data-search="text with icons heading layout alignment icon size show dividers item"><summary>Text with icons <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Heading, Layout, Alignment, Icon size, Show dividers. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Item.</p>
+</details>
+<details class="ref-item" data-search="timeline eyebrow heading text steps visible on desktop show images image ratio year or step"><summary>Timeline <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Eyebrow, Heading, Text, Steps visible on desktop, Show images, Image ratio. Plus color scheme and vertical spacing.</p>
+<p><strong>Blocks:</strong> Year or step.</p>
+</details>
+<details class="ref-item" data-search="video shopify-hosted video or youtube / vimeo url playback cover image mobile cover image desktop aspect ratio mobile aspect ratio full width text placement eyebrow heading text button label button link content position over video text alignment text color over video video overlay "><summary>Video <span class="where">Add section</span></summary>
+<p><strong>Settings:</strong> Shopify-hosted video, Or YouTube / Vimeo URL, Playback, Cover image, Mobile cover image, Desktop aspect ratio, Mobile aspect ratio, Full width, Text placement, Eyebrow, Heading, Text, Button label, Button link, Content position over video, Text alignment, Text color over video, Video overlay. Plus color scheme and vertical spacing.</p>
+</details>
+</div>
+      </section>
+
+      <section id="product-page">
+        <h2>Product page</h2>
+        <p>Section settings cover the gallery layout, thumbnails, zoom, sticky add-to-cart bar, and showing only the selected variant's images. Rearrange or remove any of these blocks:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Block</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Vendor, Title, Price, SKU</td><td>Price shows sale price, unit price and the tax/duties note.</td></tr>
+            <tr><td>Jeweller's tag</td><td>Material, weight, stone and origin on one line. See <a href="#jewellers-tag">Jeweller's tag</a>.</td></tr>
+            <tr><td>Actual size</td><td>The piece at its real size on screen. See <a href="#actual-size">Actual size</a>.</td></tr>
+            <tr><td>On the body</td><td>The piece drawn where it's worn, at true proportion. See <a href="#on-the-body">On the body</a>.</td></tr>
+            <tr><td>Variant picker</td><td>Buttons, swatches or dropdowns. Works with combined listings and products with more than 250 variants.</td></tr>
+            <tr><td>Inventory status</td><td>In stock, low stock, or "Available to order, ships soon" for oversold items that continue selling.</td></tr>
+            <tr><td>Buy buttons</td><td>Shows "Pre-order" for pre-order items and a "Notify me when available" form for sold-out variants (requests arrive as contact emails). Quantity selector that follows quantity rules (minimum, maximum, increments) and shows volume pricing. Dynamic checkout buttons, pickup availability, installments and selling plans.</td></tr>
+            <tr><td>Description, Text, Collapsible tab, Tabs</td><td>Product content and extra information.</td></tr>
+            <tr><td>Icons with text, Feature badges</td><td>Short selling points with icons, such as "Recycled silver" or "Hypoallergenic".</td></tr>
+            <tr><td>Rating</td><td>Uses the standard <code>reviews.rating</code> metafield from your review app.</td></tr>
+            <tr><td>Size chart, Specifications</td><td>Read from metafields (see <a href="#other-metafields">Other metafields</a>). Good for ring sizes and chain lengths.</td></tr>
+            <tr><td>More info drawer</td><td>Content in a slide-out drawer, for example care or materials.</td></tr>
+            <tr><td>Countdown timer, Free shipping progress</td><td>Urgency and order-value nudges.</td></tr>
+            <tr><td>Complementary products</td><td>Pairings set up in Search &amp; Discovery, with quick add.</td></tr>
+            <tr><td>Sibling products</td><td>Links to related products such as the same design in another metal, sold as separate products.</td></tr>
+            <tr><td>Delivery estimate</td><td>"Order within X hours for delivery between …", based on business days and a cutoff hour.</td></tr>
+            <tr><td>Custom text field</td><td>Collects personalization (for example engraving). The text is saved with the order as a line-item property.</td></tr>
+            <tr><td>Pre-order message</td><td>A note shown while the button says Pre-order. Use the <strong>product.pre-order</strong> template to make a product pre-order, or let it switch automatically when a variant is sold out but still selling, or when a pre-order selling plan applies.</td></tr>
+            <tr><td>How to use</td><td>Care or usage instructions from the <code>custom.usage</code> metafield or the block's own text.</td></tr>
+            <tr><td>Ingredients &amp; nutrition</td><td>Ingredients from the <code>custom.ingredients</code> metafield or the block's own text, with an optional nutrition table from <code>custom.nutrition</code> (one "Label: value" per line).</td></tr>
+            <tr><td>Disclosures</td><td>Shows regulatory notices (for example Prop 65) you add in Shopify. Hidden when a product has none.</td></tr>
+            <tr><td>Share, Custom Liquid, Apps</td><td>Sharing links, your own code and app blocks.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note"><p>Variant images: give each image alt text that starts with the option value, such as <code>Gold, Moonstone hoops</code>, and turn on "Show only the selected variant's images" to show only that metal's photos.</p></div>
+      </section>
+
+      <section id="collections-search">
+        <h2>Collections &amp; search</h2>
+        <ul>
+          <li><strong>Filters</strong>: install Shopify Search &amp; Discovery, then go to <strong>Apps → Search &amp; Discovery → Filters</strong> to add filters such as Material, Stone, Color or Product type. Color filters show as swatches.</li>
+          <li><strong>Grid style</strong>: the Product grid and Search results can use the standard grid or the <a href="#jewellers-tray">Jeweller's tray</a>.</li>
+          <li>The product grid offers sidebar or drawer filters, sorting, grid density, and pagination as numbered pages, a Load more button or infinite scroll. Shoppers return to the same place after pressing Back.</li>
+          <li><strong>Collection navigation</strong>: turn it on in the Product grid section and pick a menu. Shoppers see links to the sub-collections of the collection they're on, as chips or small image tiles.</li>
+          <li><strong>Promo tile</strong> blocks place an image or message inside the product grid.</li>
+          <li>The search page always shows the result count and sorting, lists pages and articles alongside products, and shows suggested collections and products when nothing matches.</li>
+          <li>Complementary products and search synonyms are also set up in Search &amp; Discovery.</li>
+        </ul>
+      </section>
+
+      <section id="cart">
+        <h2>Cart</h2>
+        <ul>
+          <li><strong>Jeweller's tag</strong>: each line item shows its material, weight, stone and origin, including the variant's own values.</li>
+          <li><strong>Discount code</strong>: shoppers apply and remove codes in the drawer or on the cart page. Codes that don't apply are explained.</li>
+          <li><strong>Free shipping goal</strong>: set the amount in your store currency; it converts automatically for other currencies.</li>
+          <li><strong>Cart suggestions</strong>: complementary products first, then related products, then a fallback collection you choose.</li>
+          <li><strong>Gift wrap</strong>: choose a gift-wrap product and shoppers add it with one checkbox.</li>
+          <li><strong>Trust row</strong>: up to three short reassurances with icons, plus payment icons, under the checkout button.</li>
+          <li>Express checkout buttons and Shop Pay Installments appear when they're available in your Shopify Payments setup.</li>
+          <li>Add-on items, such as a warranty that an app adds, appear nested under their main product.</li>
+        </ul>
+      </section>
+
+      <section id="languages">
+        <h2>Languages &amp; markets</h2>
+        <p>Elvanne includes English, French, German, Spanish, Italian, Dutch and Portuguese (Portugal). Add languages in <strong>Settings → Languages</strong> and translate your content with Shopify's Translate &amp; Adapt app. Right-to-left languages such as Arabic and Hebrew flip the layout automatically. Captions and labels from the jewelry features ("Made in …", "Shown at actual size", On the body captions) are translated too.</p>
+      </section>
+
+      <section id="apps">
+        <h2>Apps</h2>
+        <p>App blocks can be added to the product page, featured product, collection, search and cart pages, and the <strong>Apps</strong> section places app content anywhere. Elvanne supports Shopify's standard storefront events, so compatible apps can update the cart without reloading the page.</p>
+      </section>
+
+      <section id="images">
+        <h2>Image sizes</h2>
+        <p>Shopify resizes images for each screen, so upload large originals and let the theme do the rest. These sizes look sharp on high-resolution screens:</p>
+        <div class="table-wrap"><table class="stack">
+          <thead><tr><th>Where</th><th>Recommended upload</th><th>Tip</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Where">Hero, Slideshow, Image banner</td><td data-label="Recommended upload">3200 × 1800 px</td><td data-label="Tip">Add a separate mobile image (1200 × 1800 px) for tall phone crops.</td></tr>
+            <tr><td data-label="Where">Product images</td><td data-label="Recommended upload">2048 × 2048 px (1:1)</td><td data-label="Tip">Same framing for every product, piece centred on white. See <a href="#photography">Photographing jewelry</a>.</td></tr>
+            <tr><td data-label="Where">On the body cutout</td><td data-label="Recommended upload">Transparent PNG, 1000 px on the long side</td><td data-label="Tip">Cropped tight to the piece's edges.</td></tr>
+            <tr><td data-label="Where">Build a stack worn image</td><td data-label="Recommended upload">2000 × 2500 px</td><td data-label="Tip">Add a portrait mobile image for phones.</td></tr>
+            <tr><td data-label="Where">Collection images</td><td data-label="Recommended upload">1600 × 2000 px</td><td data-label="Tip">Used by Collection list and the collection banner.</td></tr>
+            <tr><td data-label="Where">Image with text, Multi-media, Lookbook</td><td data-label="Recommended upload">2000 × 2500 px</td><td data-label="Tip">Keep the subject away from the edges; crops change by screen size.</td></tr>
+            <tr><td data-label="Where">Media grid tiles, Social grid</td><td data-label="Recommended upload">1200 × 1500 px</td><td data-label="Tip"></td></tr>
+            <tr><td data-label="Where">Logo</td><td data-label="Recommended upload">SVG, or PNG at 2× display width</td><td data-label="Tip">Upload a separate logo for dark mode and transparent headers.</td></tr>
+            <tr><td data-label="Where">Icons</td><td data-label="Recommended upload">SVG or PNG, 400 px wide</td><td data-label="Tip">Transparent background.</td></tr>
+            <tr><td data-label="Where">Favicon</td><td data-label="Recommended upload">96 × 96 px PNG</td><td data-label="Tip"></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="performance">
+        <h2>Speed, SEO &amp; accessibility</h2>
+        <p>Google PageSpeed Insights and Lighthouse score a page on four things: Performance, Accessibility, Best Practices and SEO. Elvanne is built for all four. Your own score also depends on your images, apps and content, so use the tips below to keep it high.</p>
+
+        <h3>How to test your store</h3>
+        <ol class="steps">
+          <li>Open <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a>, paste your home page URL and click <strong>Analyze</strong>. Test a product page and a collection page too.</li>
+          <li>Check both the <strong>Mobile</strong> and <strong>Desktop</strong> tabs. Mobile scores are always lower because Google simulates a slow phone.</li>
+          <li>PageSpeed can't test a password-protected store. Remove the password first, or run Lighthouse from Chrome DevTools while you're logged in to the storefront.</li>
+          <li>Run each test two or three times. Scores move a few points between runs.</li>
+        </ol>
+
+        <h3>Performance: what the theme does</h3>
+        <ul>
+          <li>Small code: no jQuery or animation libraries. Animations use the browser's own engine.</li>
+          <li>Only one small stylesheet blocks the first paint. Each section loads its own styles and scripts, and only when it's on the page.</li>
+          <li>The first image on the page loads first with high priority. Every other image loads as shoppers scroll, at the right size for their screen.</li>
+          <li>True scale is worked out in Liquid and CSS, so tray grids don't shift as they load. Case index tray images and the Actual size script load only when they're opened.</li>
+          <li>Images and media have reserved space, so nothing jumps while the page loads (layout shift).</li>
+          <li>Fonts load without hiding text, and only the weights in use are loaded.</li>
+          <li>Cart, filters and variant changes update in place instead of reloading the page.</li>
+        </ul>
+
+        <h3>Performance: what you can do</h3>
+        <ul>
+          <li><strong>Apps are the biggest factor.</strong> Each app adds its own scripts. Remove apps you don't use, and turn off unused app embeds in the theme editor.</li>
+          <li>Use the recommended <a href="#images">image sizes</a>. Upload JPG or WebP photos, PNG for cutouts, and SVG for logos and icons.</li>
+          <li>Prefer an image over a video in the first section. If you use a video hero, add a cover image.</li>
+          <li>Keep the home page focused: about 8 to 12 sections is plenty.</li>
+          <li>System fonts are the fastest choice in Theme settings → Typography.</li>
+          <li>Keep tracking pixels and chat widgets to the ones you really use.</li>
+        </ul>
+
+        <h3>SEO: built in</h3>
+        <ul>
+          <li><strong>Structured data</strong> that Google reads for rich results: Product (price, availability, reviews), Organization, WebSite with site search, BreadcrumbList, CollectionPage, BlogPosting, FAQPage (FAQ section) and Store (Store locator).</li>
+          <li>Page titles, meta descriptions and canonical links from your Shopify SEO settings, plus Open Graph and X (Twitter) tags for link previews.</li>
+          <li>One main heading per page, a logical heading order, and descriptive link text.</li>
+          <li>Alt text on every image, taken from the alt text you set in Shopify.</li>
+          <li>Translated pages use Shopify's language URLs, so search engines find each language.</li>
+        </ul>
+
+        <h3>SEO: what you can do</h3>
+        <ul>
+          <li>Write a page title and meta description for each product, collection and page (the <strong>Search engine listing</strong> box at the bottom of each one in admin).</li>
+          <li>Add alt text to product and section images that describes the piece (metal, stone, style).</li>
+          <li>Connect a review app that fills the standard <code>reviews.rating</code> metafield, so stars appear in search results.</li>
+          <li>Use the FAQ section with "Add FAQ structured data" turned on for common questions about sizing, care and materials.</li>
+          <li>Theme settings → <strong>Search engines &amp; AI</strong> has more options for search engines and AI shopping assistants.</li>
+        </ul>
+
+        <h3>Accessibility and best practices: built in</h3>
+        <ul>
+          <li>Full keyboard support with visible focus, a "Skip to content" link, and focus kept inside open drawers and dialogs.</li>
+          <li>Screen readers hear cart updates, errors and filter results.</li>
+          <li>Form fields, buttons and icons have labels; swatches announce their color names.</li>
+          <li>True-scale views have text equivalents: the Actual size dialog states the width, and On the body has a written caption.</li>
+          <li>Animations turn off for shoppers who choose "reduce motion" on their device.</li>
+          <li>Secure HTTPS assets only, no console errors, and no deprecated browser features.</li>
+        </ul>
+        <div class="note"><p>Keep enough contrast when you choose colors: dark text on light backgrounds, or the other way around. Low contrast is the most common reason accessibility scores drop after customizing.</p></div>
+      </section>
+
+      <section id="updating">
+        <h2>Updating the theme</h2>
+        <ol class="steps">
+          <li>When a new version is released, <strong>Online Store → Themes</strong> shows an update notice on your Elvanne theme.</li>
+          <li>Click <strong>Update</strong>. Shopify adds the new version to your theme library with your settings, sections and content carried over. Your live theme isn't changed.</li>
+          <li>Preview the new copy, check your key pages, then publish it.</li>
+        </ol>
+        <div class="note"><p>Changes made by editing theme code aren't carried over automatically. Keep a list of code edits, or use the Custom Liquid section and app blocks, which update safely.</p></div>
+        <p>Updating to 2.0.0 removes some sections (see <a href="#release-notes">Release notes</a>). Before you update, check your templates for those sections and replace them, because the update can't carry them over.</p>
+        <p>We support the latest major version of Elvanne. Bug fixes are released as updates, so please update before contacting support about an issue.</p>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <details><summary>A section or setting is missing in the editor</summary><p>Some settings appear only when a related setting is on. For example, the tray settings appear after you choose <em>Jeweller's tray</em> as the Grid style, and Pieces per tray after you choose the Case index menu style. Also check that you're editing the right template (top of the editor).</p></details>
+        <details><summary>The Actual size button doesn't show</summary><p>The product (or the selected variant) has no <code>elvanne.width_mm</code> value. Check that the definition's namespace and key are exactly <code>elvanne.width_mm</code> and that its type is Decimal.</p></details>
+        <details><summary>The On the body block doesn't show</summary><p>The block needs a placement. Set <code>elvanne.placement</code>, or add a word from the product type to one of the block's keyword lists. Earrings also need <code>elvanne.width_mm</code>, and bracelets a length or a width.</p></details>
+        <details><summary>Pieces in the tray look the same size, or wrongly sized</summary><p>Pieces without <code>elvanne.width_mm</code> aren't scaled, and on collection and search pages the Shown to scale switch only appears once at least one piece has a width. If widths are set but sizes still look off, the photos are framed differently: reshoot or recrop them to the same framing.</p></details>
+        <details><summary>The jeweller's tag is empty</summary><p>All four values (material, weight, stone, origin) are empty for that product. On product cards, check <strong>Show jeweller's tag</strong> in Theme settings → Product cards.</p></details>
+        <details><summary>My changes don't show on the live store</summary><p>Make sure you saved, and that you're editing the published theme and not a copy. Then reload the store in a private window to rule out browser caching.</p></details>
+        <details><summary>Something broke after installing an app</summary><p>Apps can add code that conflicts with the theme. Turn off the app's embed in the <strong>App embeds</strong> panel of the theme editor and check again. If the issue goes away, contact the app developer.</p></details>
+        <details><summary>Product images change size or crop strangely</summary><p>Use the same image ratio for all products, and set the card image ratio in Theme settings → Product cards to match it.</p></details>
+        <details><summary>Prices or currency look wrong in another country</summary><p>Check your markets in <strong>Settings → Markets</strong>. The theme shows prices in the shopper's currency using Shopify's conversion.</p></details>
+        <details><summary>The page jumps or animations feel slow</summary><p>Lower or turn off motion in Theme settings → Animations. Shoppers with "reduce motion" turned on never see animations.</p></details>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Do I have to fill in every metafield?</summary><p>No. Each feature hides itself when its data is missing. Start with <code>elvanne.width_mm</code>, which powers all the true-scale features, then add the jeweller's tag fields.</p></details>
+        <details><summary>Is the Actual size view exact?</summary><p>It's close on most desktop screens and can be off on phones and tablets. Shoppers can calibrate it with a bank card; the dialog explains how. Accuracy also depends on the <strong>Piece width in image</strong> setting matching your photos.</p></details>
+        <details><summary>Does a Build a stack discount apply automatically?</summary><p>Only if you create one. The <strong>Stack discount note</strong> is text only; set up the discount in <strong>Discounts</strong>, for example an automatic discount on the stack's products.</p></details>
+        <details><summary>How do I show one image per metal or color?</summary><p>Add variant images in Shopify admin, give each image alt text starting with its option value, and turn on "Show only the selected variant's images" in the Product information section.</p></details>
+        <details><summary>Why don't filters appear on my collection pages?</summary><p>Filters come from the Search &amp; Discovery app. Install it, add filters, and make sure "Enable filtering and sorting" is on in the Product grid section.</p></details>
+        <details><summary>Where do complementary products come from?</summary><p>Set them per product in Search &amp; Discovery → Product recommendations. Until you do, related products are shown.</p></details>
+        <details><summary>Can I turn off the animations?</summary><p>Yes. Theme settings → Animations has a master switch and individual options. Shoppers who prefer reduced motion never see them.</p></details>
+        <details><summary>The discount code field isn't showing.</summary><p>Turn on "Show discount code field" in Theme settings → Cart.</p></details>
+        <details><summary>How do I sell a product as a pre-order?</summary><p>Assign the <strong>product.pre-order</strong> template to the product in admin, or set the variant to "Continue selling when out of stock" and keep "Show Pre-order when sold out but still selling" on in the Buy buttons block.</p></details>
+        <details><summary>Where do back-in-stock requests go?</summary><p>They arrive as contact form emails to your store email, listing the product, variant and the shopper's email, so you can reply when stock is back.</p></details>
+        <details><summary>How do I update the theme?</summary><p>When a new version is released, Shopify shows an update notice in Online Store → Themes. Updating creates a new copy with your settings, so you can preview it before publishing.</p></details>
+      </section>
+
+      <section id="support">
+        <h2>Support</h2>
+        <p>Send us a request through the support form. Include your store URL, the page where the issue happens, and a screenshot if you can. We reply within 2 business days.</p>
+        <p><a class="btn" href="/elvanne/support/" style="display:inline-block;text-decoration:none">Contact support</a></p>
+        <p>You can also email us:</p>
+        <div class="support">
+          <output id="support-email"><a href="mailto:ambduu@gmail.com">ambduu@gmail.com</a></output>
+          <button class="btn" type="button" id="copy-email">Copy email</button>
+          <span class="status" id="copy-status" role="status"></span>
+        </div>
+        <h3>Support policy</h3>
+        <ul>
+          <li><strong>Included:</strong> help with setting up the theme, explaining settings and sections, and fixing bugs in the theme's own code.</li>
+          <li><strong>Not included:</strong> custom code changes, design work, third-party apps, and issues caused by edits to the theme code.</li>
+          <li>Please include your store URL, the page where the issue happens, and a screenshot or short video.</li>
+          <li>We support the latest version of Elvanne. Please update before reporting a bug.</li>
+        </ul>
+        <h3>License</h3>
+        <p>One purchase covers one store. To use Elvanne on another store, buy it again from that store's admin. Partners can try Elvanne on development stores for free; the store owner buys it before the store goes live.</p>
+      </section>
+
+      <section id="release-notes">
+        <h2>Release notes</h2>
+        <h3>2.0.0 — Jewelry redesign</h3>
+        <p>Elvanne is now focused on independent jewelry and accessories brands.</p>
+        <ul>
+          <li><strong>Added:</strong> <a href="#jewellers-tag">Jeweller's tag</a> product block, also on product cards (Theme settings → Product cards → Show jeweller's tag) and cart line items, with a Jeweller's tag font setting in Typography.</li>
+          <li><strong>Added:</strong> <a href="#actual-size">Actual size</a> product block with a millimetre rule and bank-card calibration.</li>
+          <li><strong>Added:</strong> <a href="#on-the-body">On the body</a> product block: the piece drawn on an ear, finger, wrist or neck at true proportion, with a written caption.</li>
+          <li><strong>Added:</strong> <a href="#jewellers-tray">Jeweller's tray</a> grid style for Product grid, Search results and Featured collection, with a Shown to scale / Shown large switch.</li>
+          <li><strong>Added:</strong> <a href="#case-index">Case index</a> header menu style with true-scale trays, and a Pieces per tray setting.</li>
+          <li><strong>Added:</strong> <a href="#build-a-stack">Build a stack</a> section.</li>
+          <li><strong>Added:</strong> <code>elvanne.*</code> product and variant <a href="#metafields">metafields</a>, with Shopify category metafields as a fallback for material and stone.</li>
+          <li><strong>Changed:</strong> one preset, Elvanne, with an ivory and ink palette and Libre Caslon Text headings. The fashion and home presets (the earlier Elvanne apparel look, Lustre and Hearth) are retired.</li>
+          <li><strong>Changed:</strong> the header's Dropdown style setting is now <strong>Menu style</strong>; your existing choice is kept.</li>
+          <li><strong>Removed sections:</strong> Scrolling text, Before / after, Horizontal scroll gallery, Logo list, Age verifier, Quick order list and the Countdown timer section. The countdown block in the Announcement bar and the Countdown timer product block remain.</li>
+          <li><strong>Removed settings:</strong> the horizontal scroll and scrolling text (marquee) options in Theme settings → Animations.</li>
+        </ul>
+        <h3>1.0.0</h3>
+        <p>First release, with three presets (Elvanne, Lustre, Hearth), 7 languages, right-to-left support, and the sections and features described in its documentation.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('doc-search');
+  var count = document.getElementById('search-count');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+  var units = Array.prototype.slice.call(document.querySelectorAll('main details, main tbody tr, main section > p, main section li, main .card, main dl.facts > div, main .note'));
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    if (!q) {
+      sections.forEach(function (s) { s.hidden = false; });
+      units.forEach(function (u) { u.hidden = false; if (u.tagName === 'DETAILS') u.open = false; });
+      count.textContent = ''; return;
+    }
+    var hits = 0;
+    units.forEach(function (u) {
+      var text = (u.getAttribute('data-search') || '') + ' ' + u.textContent.toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      u.hidden = !match;
+      if (match) { hits++; if (u.tagName === 'DETAILS') u.open = true; }
+    });
+    sections.forEach(function (s) {
+      var heading = (s.querySelector('h2') || {}).textContent || '';
+      var any = heading.toLowerCase().indexOf(q) !== -1 || s.querySelector('details:not([hidden]), tbody tr:not([hidden]), li:not([hidden]), :scope > p:not([hidden]), .note:not([hidden]), .card:not([hidden]), dl.facts > div:not([hidden])');
+      if (heading.toLowerCase().indexOf(q) !== -1) Array.prototype.forEach.call(s.querySelectorAll('[hidden]'), function (h) { h.hidden = false; });
+      s.hidden = !any;
+    });
+    count.textContent = hits ? hits + (hits === 1 ? ' match' : ' matches') : 'No matches';
+  });
+})();
+(function () {
+  var btn = document.getElementById('copy-email');
+  var out = document.getElementById('support-email');
+  var status = document.getElementById('copy-status');
+  function selectText() {
+    var r = document.createRange(); r.selectNodeContents(out);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  btn.addEventListener('click', function () {
+    var text = out.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = 'Copied'; }, function () { selectText(); status.textContent = 'Press Ctrl+C or Cmd+C to copy'; });
+    } else { selectText(); status.textContent = 'Press Ctrl+C or Cmd+C to copy'; }
+  });
+})();
+</script>
+</body>
+</html>
