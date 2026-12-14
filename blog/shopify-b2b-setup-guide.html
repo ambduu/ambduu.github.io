@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify B2B Setup Guide: Companies, Catalogs, Payment Terms · codebrew</title>
+<meta name="description" content="How to set up Shopify B2B: plan limits, blended vs dedicated stores, companies and locations, catalogs and quantity pricing via the Admin API, payment terms, Functions, theme Liquid and ERP sync.">
+<meta name="author" content="Germanjit Singh Sandhu">
+<link rel="canonical" href="https://codebrew.pt/blog/shopify-b2b-setup-guide.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://codebrew.pt/blog/shopify-b2b-setup-guide.html">
+<meta property="og:title" content="Shopify B2B setup guide: companies, catalogs, payment terms and the developer work around them"><meta property="og:description" content="Shopify B2B from a developer's view: what each plan includes, how to model companies and catalogs, payment terms and Functions, theme changes, ERP sync and testing.">
+<meta property="og:image" content="https://codebrew.pt/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-14"><meta property="article:author" content="https://codebrew.pt/">
+<meta name="theme-color" content="#110d09">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://codebrew.pt/blog/shopify-b2b-setup-guide.html#article", "headline": "Shopify B2B setup guide: companies, catalogs, payment terms and the developer work around them", "description": "How to set up Shopify B2B: plan limits, blended vs dedicated stores, companies and locations, catalogs and quantity pricing via the Admin API, payment terms, Functions, theme Liquid and ERP sync.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "url": "https://codebrew.pt/blog/shopify-b2b-setup-guide.html", "mainEntityOfPage": "https://codebrew.pt/blog/shopify-b2b-setup-guide.html", "image": "https://codebrew.pt/assets/og.jpg", "keywords": ["Shopify B2B", "Shopify Plus B2B", "Shopify wholesale", "Shopify B2B catalogs", "Shopify B2B payment terms"], "author": {"@type": "Person", "name": "Germanjit Singh Sandhu", "url": "https://codebrew.pt/"}, "publisher": {"@id": "https://codebrew.pt/#codebrew"}, "isPartOf": {"@id": "https://codebrew.pt/blog/#blog"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://codebrew.pt/"}, {"@type": "ListItem", "position": 2, "name": "Notes from the brewhouse", "item": "https://codebrew.pt/blog/"}, {"@type": "ListItem", "position": 3, "name": "Shopify B2B setup guide", "item": "https://codebrew.pt/blog/shopify-b2b-setup-guide.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Rye&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.page-head.post h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; }
+.byline { font-size: 14px; color: var(--muted); margin-top: 22px; }
+.byline b { color: var(--fg); font-weight: 600; }
+.copy > section { min-width: 0; }
+.copy .tldr { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.copy .tldr p:last-child, .copy .tldr ul:last-child { margin-bottom: 0; }
+.copy code { font-family: var(--mono, ui-monospace, monospace); font-size: .9em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.copy pre { max-width: 100%; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; font-size: 13.5px; line-height: 1.55; }
+.copy pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.copy .tbl { max-width: 100%; overflow-x: auto; margin: 0 0 16px; }
+.copy table { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 15px; }
+.copy th, .copy td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.copy th { font-weight: 600; color: var(--fg); }
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("brew-theme")||"dark"}catch(e){}try{var _p=sessionStorage.getItem("brew-pour")||sessionStorage.getItem("brew-return");if(_p){var _c=(JSON.parse(_p).color)||"#e9a22a";document.documentElement.classList.add("pouring");document.documentElement.style.setProperty("--pour-c",_c)}}catch(e){}</script>
+</head>
+<body id="top">
+<main id="main">
+  <header class="page-head post shell">
+    <div class="ph-text">
+      <span class="eyebrow mono rv">Notes from the brewhouse · B2B · Wholesale</span>
+      <h1 data-split>Shopify B2B setup guide: companies, catalogs, payment terms and the developer work around them</h1>
+      <p class="byline rv" style="--d:.2s">By <b>Germanjit Singh Sandhu</b>, Shopify Plus partner, Portugal · Published <time datetime="2026-12-14">14 December 2026</time></p>
+    </div>
+  </header>
+  <article class="shell copy">
+    <section>
+      <span class="kick mono">TL;DR</span>
+      <h2>The short version</h2>
+      <div class="tldr">
+        <p><strong>Shopify's native B2B is no longer Plus-only.</strong> Companies, net payment terms, quantity rules, volume pricing and checkout-to-draft work on Basic, Grow, Advanced and Plus. Plus adds unlimited catalog assignments, catalogs assigned directly to a company location, deposits and partial payments.</p>
+        <p>The build has four layers: <strong>companies and locations</strong> (who buys), <strong>catalogs</strong> (what they see and pay), <strong>checkout and payment rules</strong> (how they pay), and <strong>theme and integrations</strong> (what they see on the storefront and how orders reach your ERP). Decide blended or dedicated store first, because Shopify says that choice is hard to reverse.</p>
+      </div>
+    </section>
+    <section>
+      <span class="kick mono">Before you start</span>
+      <h2>Check your plan and the things B2B won't do</h2>
+      <p>Shopify's <a href="https://help.shopify.com/en/manual/b2b/getting-started/plan-features" rel="noopener">B2B features by plan</a> page is the reference. The differences that change a project's scope:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Feature</th><th>Basic / Grow / Advanced</th><th>Shopify Plus</th></tr></thead>
+        <tbody>
+          <tr><td>Companies, locations, net terms, vaulted cards, PO numbers</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Quantity rules and quantity price breaks</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Active catalog assignments to B2B markets</td><td>3 (counted per market)</td><td>Unlimited</td></tr>
+          <tr><td>Catalogs assigned directly to a company or location</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Deposits, partial payments, payment requests per fulfillment</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Sales staff permissions</td><td>Grow and Advanced only</td><td>Yes</td></tr>
+        </tbody>
+      </table></div>
+      <p>The three-catalog limit is the one that catches people. If every wholesale account has its own negotiated price list, you need one catalog per account, and that means Plus.</p>
+      <p>Then read Shopify's <a href="https://help.shopify.com/en/manual/b2b/considerations" rel="noopener">requirements and considerations</a> before promising anything. The points I raise in every kickoff:</p>
+      <ul>
+        <li><strong>New customer accounts are required.</strong> Legacy customer accounts can't be used for B2B.</li>
+        <li><strong>Accelerated checkouts</strong> (Shop Pay, Apple Pay, Google Pay), tipping, subscriptions and local delivery don't work for B2B orders.</li>
+        <li><strong>checkout.liquid customizations</strong> don't apply. If your checkout still depends on them, see my <a href="checkout-extensibility-migration.html">Checkout UI Extensions migration guide</a> first.</li>
+        <li><strong>Orders and draft orders are capped at 500 line items.</strong> Distributors with very long reorder lists should know this up front.</li>
+        <li>A buyer must be ordering <strong>as a company location</strong>; otherwise D2C prices and rules apply.</li>
+      </ul>
+    </section>
+    <section>
+      <span class="kick mono">Step 1</span>
+      <h2>Blended or dedicated store</h2>
+      <p>A <strong>blended</strong> store serves B2B and D2C customers from one admin, one inventory and one set of apps. A <strong>dedicated</strong> store is a separate shop for wholesale, with its own theme and the option to gate the whole site behind a login. Shopify's <a href="https://help.shopify.com/en/manual/b2b/getting-started/store-type" rel="noopener">store type guide</a> says switching later means redoing most of the setup, so decide this first.</p>
+      <p>My rule of thumb: if wholesale buyers order the same products from the same stock and your team runs both channels, go blended. If wholesale needs its own catalogue, its own stock or a site the public can't see, go dedicated. In a blended store, remember that many settings (notifications, the login page, the theme itself) are shared, so every B2B change to the theme has to be tested as a D2C shopper too.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 2</span>
+      <h2>Model companies, locations and contacts</h2>
+      <p>Shopify's B2B data model has three levels, documented in the <a href="https://shopify.dev/docs/apps/build/b2b" rel="noopener">B2B developer overview</a>:</p>
+      <ul>
+        <li><strong>Company</strong>: the business that buys.</li>
+        <li><strong>CompanyLocation</strong>: a branch or shop of that business. This is where the important settings live: billing and shipping addresses, catalogs, tax exemptions and payment terms.</li>
+        <li><strong>CompanyContact</strong>: a person who orders on behalf of the company, linked to a normal customer record.</li>
+      </ul>
+      <p>Get the location level right, because it controls pricing and terms. A restaurant group with five sites and one head office invoice might be one company with five locations sharing the same catalog and Net 30 terms; a franchise where each site pays separately might need different terms per location. Write this mapping down from your existing ERP or spreadsheet before creating anything.</p>
+      <p>You can <a href="https://help.shopify.com/en/manual/b2b/companies" rel="noopener">create companies in the admin</a>, import them, or migrate existing D2C customers and their order history into a company. For tax, the VAT number and any exemption go on the company location. If you sell across the EU from Portugal, read my <a href="shopify-markets-vender-espanha-europa.html">Shopify Markets guide for Spain and the EU</a> (in Portuguese) alongside this step.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 3</span>
+      <h2>Build catalogs: price lists, publications and quantity rules</h2>
+      <p>A B2B catalog is two things joined together: a <strong>price list</strong> (what each variant costs) and a <strong>publication</strong> (which products the buyer can see). Shopify's <a href="https://shopify.dev/docs/apps/build/b2b/manage-catalogs" rel="noopener">manage catalogs guide</a> spells out what happens when either is missing: without a price list, buyers see your normal prices converted to the market currency; without a publication, they see no products at all.</p>
+      <p>A price list can apply a percentage adjustment to everything (for example, a fixed percentage off retail) and then override individual variants with fixed prices. When a company location has several catalogs, the buyer gets the lowest applicable price.</p>
+      <p>Quantity rules (minimum, maximum, increment) and volume price breaks are set per variant on the price list. For anything beyond a handful of products, I set them through the Admin API rather than by hand. The <a href="https://shopify.dev/docs/api/admin-graphql/latest/mutations/quantitypricingbyvariantupdate" rel="noopener"><code>quantityPricingByVariantUpdate</code></a> mutation handles fixed prices, rules and breaks in one call:</p>
+      <pre><code>mutation SetCasePricing($priceListId: ID!, $input: QuantityPricingByVariantUpdateInput!) {
+  quantityPricingByVariantUpdate(priceListId: $priceListId, input: $input) {
+    productVariants { id }
+    userErrors { field message code }
+  }
+}
+
+# variables (example values)
+{
+  "priceListId": "gid://shopify/PriceList/123",
+  "input": {
+    "pricesToAdd": [{ "variantId": "gid://shopify/ProductVariant/456",
+                      "price": { "amount": "8.50", "currencyCode": "EUR" } }],
+    "quantityRulesToAdd": [{ "variantId": "gid://shopify/ProductVariant/456",
+                             "minimum": 6, "maximum": 600, "increment": 6 }],
+    "quantityPriceBreaksToAdd": [{ "variantId": "gid://shopify/ProductVariant/456",
+                                   "minimumQuantity": 48,
+                                   "price": { "amount": "7.90", "currencyCode": "EUR" } }],
+    "pricesToDeleteByVariantId": [],
+    "quantityRulesToDeleteByVariantId": [],
+    "quantityPriceBreaksToDelete": []
+  }
+}</code></pre>
+      <p>Three behaviours to plan for, all from Shopify's reference: the mutation is all-or-nothing (if one change fails, none apply), deletes run before adds, and a price break's minimum quantity can't be lower than the variant's quantity rule minimum. The older <code>priceListFixedPricesAdd</code> mutation takes at most 250 prices per request, so large price files need batching either way.</p>
+      <p>Then <strong>assign the catalog</strong>: to a B2B market on any plan, or directly to company locations on Plus. Check the per-market count if you're under the three-assignment limit.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 4</span>
+      <h2>Checkout, payment terms and approvals</h2>
+      <p>On each company location you choose the checkout behaviour. The settings that matter most, from Shopify's <a href="https://help.shopify.com/en/manual/b2b/getting-started/features" rel="noopener">B2B features overview</a>:</p>
+      <ul>
+        <li><strong>Payment terms</strong>: Net 7, 15, 30, 45, 60 or 90 days, or due on fulfillment. Payment reminders on the due date run through Shopify Flow.</li>
+        <li><strong>Vaulted cards</strong> saved at location level, for buyers who pay by card but don't want to re-enter it.</li>
+        <li><strong>Submit as draft</strong>: the order arrives as a draft order your team reviews before it becomes a real order. Draft orders lock prices and can reserve inventory, which is useful when you negotiate quantities by email.</li>
+        <li><strong>Deposits</strong> as a percentage of the order on net terms (Plus only).</li>
+      </ul>
+      <p>When the built-in options aren't enough, the answer is a Shopify Function, not checkout code. Typical B2B requests I build: hiding card payment for buyers on terms, showing bank transfer only to specific companies, or offering a pallet delivery rate only to B2B orders. The <a href="https://shopify.dev/docs/api/functions/reference/payment-customization" rel="noopener">Payment Customization Function API</a> and the delivery customization API can read the buyer's purchasing company from the cart, so the logic can depend on company or location. In a blended store this is also how you keep D2C shoppers from seeing B2B-only payment methods, because payment settings are otherwise shared.</p>
+      <p>Note that due-on-fulfillment orders without a valid card authorization need manual capture. Make sure whoever runs fulfilment knows that before the first order arrives.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 5</span>
+      <h2>Theme work: prices, location switching and quick order</h2>
+      <p>B2B buyers log in through customer accounts and then see their catalog prices automatically. The theme work is about what logged-out visitors see and how buyers move between locations. Shopify's guide to <a href="https://shopify.dev/docs/storefronts/themes/pricing-payments/b2b" rel="noopener">supporting B2B in your theme</a> uses <code>customer.b2b?</code>, <code>customer.current_company</code>, <code>customer.current_location</code> and <code>customer.company_available_locations</code>. A location switcher for buyers who order for several branches looks like this:</p>
+      <pre><code>{%- if customer.b2b? -%}
+  &lt;p&gt;Ordering for {{ customer.current_company.name }}, {{ customer.current_location.name }}&lt;/p&gt;
+  {%- if customer.company_available_locations.size &gt; 1 -%}
+    {%- for location in customer.company_available_locations -%}
+      {%- unless location.current? -%}
+        &lt;a href="{{ location.url_to_set_as_current }}"&gt;{{ location.name }}&lt;/a&gt;
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}</code></pre>
+      <p>In a dedicated wholesale store you'll often hide prices and add-to-cart buttons from visitors who aren't logged in, by wrapping them in the same <code>customer.b2b?</code> check and linking to <code>routes.account_login_url</code> instead. Shopify recommends putting these conditions in a Custom Liquid section or block where possible, so a Theme Store theme stays eligible for updates.</p>
+      <p>Other storefront pieces worth planning:</p>
+      <ul>
+        <li><strong>Quick order list</strong> on product pages, so buyers can add many variants at once. Shopify lists it as a B2B storefront feature; check that your theme includes it.</li>
+        <li><strong>Showing quantity rules and price breaks</strong> clearly on product and cart pages, so a buyer knows why the quantity jumps in sixes.</li>
+        <li><strong>A company account request form</strong> for new wholesale applicants, which feeds into the admin for review.</li>
+        <li><strong>Customer account UI extensions</strong> for extra account pages, such as invoices or documents from your ERP.</li>
+      </ul>
+      <p>If the theme needs deeper changes, my <a href="../themes.html">custom Shopify themes</a> page explains how I approach them.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 6</span>
+      <h2>Integrations: ERP, stock and order sync</h2>
+      <p>Most wholesale businesses already have an ERP or accounting system that holds customers, price agreements and invoices. Decide which system is the source of truth for each one. A pattern that works well:</p>
+      <ul>
+        <li>The ERP owns companies and price agreements. A small app syncs them into Shopify companies, locations and price lists through the GraphQL Admin API, using each company's external ID to match records.</li>
+        <li>Shopify owns orders. Order webhooks push B2B orders, with their PO number and payment terms, back to the ERP for invoicing.</li>
+        <li>Shopify Flow handles the simple automation: tagging B2B orders, notifying a sales rep, sending payment reminders.</li>
+      </ul>
+      <p>Before you write a custom app, check whether your ERP already has a Shopify connector that supports B2B objects; some connectors only sync customers and orders. When custom work is needed, that's the kind of thing I build on my <a href="../apps.html">apps and back-end</a> projects.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 7</span>
+      <h2>Test as every type of buyer</h2>
+      <p>Shopify's <a href="https://help.shopify.com/en/manual/b2b/getting-started/testing" rel="noopener">B2B testing guide</a> gives the basic routine: create a test company and location, assign a catalog, add a customer to that company, switch on the test payment gateway, log in as that customer and place an order. I add a few cases to that list:</p>
+      <ol>
+        <li>A buyer with <strong>two locations</strong>: switch between them and confirm prices and terms change.</li>
+        <li>A buyer on <strong>net terms</strong>: confirm no card is requested and the order shows the due date.</li>
+        <li>A buyer who must <strong>submit as draft</strong>: confirm the draft arrives and converts cleanly.</li>
+        <li>Quantity rules at the edges: below the minimum, off-increment, just above a price break.</li>
+        <li>In a blended store, a <strong>D2C shopper in a private window</strong>: retail prices, no B2B-only products, no B2B payment methods.</li>
+        <li>An order that reaches the <strong>ERP</strong> with the right PO number, company and terms.</li>
+      </ol>
+      <h3>Mistakes I see most often</h3>
+      <ul>
+        <li>One catalog per customer on a non-Plus plan, then hitting the three-assignment limit halfway through onboarding.</li>
+        <li>Leaving legacy customer accounts switched on and wondering why B2B login doesn't work.</li>
+        <li>Building B2B payment rules in the theme instead of in a Function, so they're easy to bypass.</li>
+        <li>Forgetting that accelerated checkout buttons disappear for B2B buyers, then designing the cart around them.</li>
+        <li>No source of truth for prices, so the ERP and Shopify drift apart within a month.</li>
+      </ul>
+    </section>
+    <section>
+      <span class="kick mono">Order up</span>
+      <h2>Adding wholesale to your Shopify store?</h2>
+      <p>I'm Germanjit, a Shopify and Shopify Plus developer based in Portugal, building Shopify stores since 2015. I can map your wholesale accounts to companies and catalogs, build the Functions, theme changes and ERP sync, and test it with your real buyers before launch. See what I do on <a href="https://codebrew.pt/shopify-plus.html">Shopify Plus</a>, or read how to <a href="https://codebrew.pt/hire-shopify-developer.html">hire a Shopify developer</a>.</p>
+      <div class="cta-row"><a class="btn" href="https://codebrew.pt/#tram">Get in touch <span class="badge"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn ghost" href="https://codebrew.pt/hire-shopify-developer.html">Hire a Shopify developer</a></div>
+    </section>
+  </article>
+  <nav class="shell related" aria-label="More from the brewhouse">
+    <span class="mono muted">More from the brewhouse</span>
+    <ul><li><a class="chip" href="index.html">All notes</a></li><li><a class="chip" href="checkout-extensibility-migration.html">Checkout UI Extensions migration</a></li><li><a class="chip" href="shopify-markets-vender-espanha-europa.html">Shopify Markets (PT)</a></li><li><a class="chip" href="../shopify-plus.html">Shopify Plus</a></li><li><a class="chip" href="../apps.html">Apps &amp; back end</a></li><li><a class="chip" href="../shopify-developer-portugal.html">Shopify developer in Portugal</a></li><li><a class="chip" href="../hire-shopify-developer.html">Hire a Shopify developer</a></li></ul>
+  </nav>
+</main>
+<a class="back" href="../index.html">&larr; Back to the brewhouse (home)</a>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/Flip.min.js" defer></script>
+<script src="../assets/vendor/Draggable.min.js" defer></script>
+<script src="../assets/vendor/Physics2DPlugin.min.js" defer></script>
+<script src="../assets/vendor/CustomEase.min.js" defer></script>
+<script src="../assets/vendor/CustomWiggle.min.js" defer></script>
+<script src="../assets/vendor/SplitText.min.js" defer></script>
+<script src="../assets/fun.js" defer></script>
+<script src="blog.js" defer></script>
+</body>
+</html>
