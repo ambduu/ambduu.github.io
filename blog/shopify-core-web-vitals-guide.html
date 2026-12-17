@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Core Web Vitals: How to Fix LCP, INP and CLS · codebrew</title>
+<meta name="description" content="How to improve Core Web Vitals on a Shopify store: read the web performance reports, fix the LCP image in Liquid, reduce INP from apps and variant pickers, and stop layout shift.">
+<meta name="author" content="Germanjit Singh Sandhu">
+<link rel="canonical" href="https://codebrew.pt/blog/shopify-core-web-vitals-guide.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://codebrew.pt/blog/shopify-core-web-vitals-guide.html">
+<meta property="og:title" content="Shopify Core Web Vitals: how to find and fix slow LCP, INP and CLS"><meta property="og:description" content="A developer's order of work for Shopify Core Web Vitals: field data first, then the LCP image, app scripts, slow interactions, layout shift and how to check the fix.">
+<meta property="og:image" content="https://codebrew.pt/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-17"><meta property="article:author" content="https://codebrew.pt/">
+<meta name="theme-color" content="#110d09">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://codebrew.pt/blog/shopify-core-web-vitals-guide.html#article", "headline": "Shopify Core Web Vitals: how to find and fix slow LCP, INP and CLS", "description": "How to improve Core Web Vitals on a Shopify store: read the web performance reports, fix the LCP image in Liquid, reduce INP from apps and variant pickers, and stop layout shift.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en", "url": "https://codebrew.pt/blog/shopify-core-web-vitals-guide.html", "mainEntityOfPage": "https://codebrew.pt/blog/shopify-core-web-vitals-guide.html", "image": "https://codebrew.pt/assets/og.jpg", "keywords": ["Shopify Core Web Vitals", "Shopify speed optimization", "Shopify LCP", "Shopify INP", "Shopify CLS"], "author": {"@type": "Person", "name": "Germanjit Singh Sandhu", "url": "https://codebrew.pt/"}, "publisher": {"@id": "https://codebrew.pt/#codebrew"}, "isPartOf": {"@id": "https://codebrew.pt/blog/#blog"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://codebrew.pt/"}, {"@type": "ListItem", "position": 2, "name": "Notes from the brewhouse", "item": "https://codebrew.pt/blog/"}, {"@type": "ListItem", "position": 3, "name": "Shopify Core Web Vitals", "item": "https://codebrew.pt/blog/shopify-core-web-vitals-guide.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Rye&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.page-head.post h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; }
+.byline { font-size: 14px; color: var(--muted); margin-top: 22px; }
+.byline b { color: var(--fg); font-weight: 600; }
+.copy > section { min-width: 0; }
+.copy .tldr { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.copy .tldr p:last-child, .copy .tldr ul:last-child { margin-bottom: 0; }
+.copy code { font-family: var(--mono, ui-monospace, monospace); font-size: .9em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.copy pre { max-width: 100%; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; font-size: 13.5px; line-height: 1.55; }
+.copy pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.copy .tbl { max-width: 100%; overflow-x: auto; margin: 0 0 16px; }
+.copy table { border-collapse: collapse; min-width: 560px; width: 100%; font-size: 15px; }
+.copy th, .copy td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.copy th { font-weight: 600; color: var(--fg); }
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("brew-theme")||"dark"}catch(e){}try{var _p=sessionStorage.getItem("brew-pour")||sessionStorage.getItem("brew-return");if(_p){var _c=(JSON.parse(_p).color)||"#e9a22a";document.documentElement.classList.add("pouring");document.documentElement.style.setProperty("--pour-c",_c)}}catch(e){}</script>
+</head>
+<body id="top">
+<main id="main">
+  <header class="page-head post shell">
+    <div class="ph-text">
+      <span class="eyebrow mono rv">Notes from the brewhouse · Speed · Core Web Vitals</span>
+      <h1 data-split>Shopify Core Web Vitals: how to find and fix slow LCP, INP and CLS</h1>
+      <p class="byline rv" style="--d:.2s">By <b>Germanjit Singh Sandhu</b>, Shopify Plus partner, Portugal · Published <time datetime="2026-12-17">17 December 2026</time></p>
+    </div>
+  </header>
+  <article class="shell copy">
+    <section>
+      <span class="kick mono">TL;DR</span>
+      <h2>The short version</h2>
+      <div class="tldr">
+        <p><strong>Work from real-visitor data, not a Lighthouse score.</strong> Open Shopify's web performance reports, find which metric fails on which page type on mobile, and fix that one first.</p>
+        <p>The usual fixes: for <strong>LCP</strong>, stop lazy-loading the main image and give it high priority. For <strong>INP</strong>, remove app and tag scripts you don't need and make the variant picker and cart drawer do less work per tap. For <strong>CLS</strong>, reserve space for everything that loads late. Then wait for field data to confirm the change.</p>
+      </div>
+    </section>
+    <section>
+      <span class="kick mono">The targets</span>
+      <h2>What LCP, INP and CLS measure</h2>
+      <p>Core Web Vitals are three measurements of how a page feels to the people using it. The bands below are the ones in Shopify's <a href="https://help.shopify.com/en/manual/online-store/web-performance/web-performance-reports" rel="noopener">web performance reports</a>, judged at the 75th percentile: at least three out of four visits should be in the good range.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Metric</th><th>The question it answers</th><th>Good</th><th>Poor</th></tr></thead>
+        <tbody>
+          <tr><td>LCP, Largest Contentful Paint</td><td>When does the main content appear?</td><td>2.5 s or less</td><td>Over 4 s</td></tr>
+          <tr><td>INP, Interaction to Next Paint</td><td>How long after a tap does the screen change?</td><td>200 ms or less</td><td>Over 500 ms</td></tr>
+          <tr><td>CLS, Cumulative Layout Shift</td><td>How much does the page jump around?</td><td>0.1 or less</td><td>0.25 or more</td></tr>
+        </tbody>
+      </table></div>
+      <p>On SEO, keep expectations realistic. Google's <a href="https://developers.google.com/search/docs/appearance/page-experience" rel="noopener">page experience documentation</a> says its ranking systems use Core Web Vitals, but also that good scores don't guarantee top rankings and that chasing a perfect score purely for SEO may not be the best use of your time. Pass the thresholds because shoppers notice, and treat any ranking benefit as a bonus.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 1</span>
+      <h2>Read the field data before touching code</h2>
+      <p>There are two kinds of speed data, and mixing them up wastes days. <strong>Field data</strong> comes from real visitors on their own phones. <strong>Lab data</strong>, such as a Lighthouse run, simulates one page load on one device. Use field data to decide what to fix and lab data to work out why it's slow.</p>
+      <p>In the Shopify admin, the performance summary sits on the <strong>Online Store</strong> page, and the full reports are under <strong>Analytics &gt; Reports</strong>. Each metric has three views:</p>
+      <ul>
+        <li><strong>Over time</strong>, with markers for app installs, theme updates and code changes. If LCP jumped the week an app went in, this is where you see it.</li>
+        <li><strong>Page type</strong>, which maps roughly to theme templates. Product pages can be fine while collections fail.</li>
+        <li><strong>Page URL</strong>, for spotting one heavy landing page that drags the rest down.</li>
+      </ul>
+      <p>Filter by mobile first. Shopify notes the data can lag by up to 36 hours and only goes back 90 days, so export or screenshot a baseline before you start. A new store, or one still behind a password, may show nothing yet.</p>
+      <p><a href="https://developers.google.com/speed/docs/insights/v5/about" rel="noopener">PageSpeed Insights</a> adds a second opinion. Its top section is field data from Chrome users over the previous 28 days; the score underneath is a lab test. Write down one sentence before moving on, such as "LCP fails on mobile collection pages". That sentence is your brief.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 2</span>
+      <h2>Fix LCP: the main image, then the server, then the CSS</h2>
+      <p>On most store pages the LCP element is an image: the hero, the first product photo or a collection banner. Confirm which one it is in the Performance panel of Chrome DevTools before editing anything, and check at phone width, because the mobile LCP element is often different.</p>
+      <h3>Load the main image early</h3>
+      <p>Shopify's guidance is to <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/never-lazy-load-lcp-image" rel="noopener">never lazy-load the LCP image</a> and to <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/set-fetchpriority-high-on-lcp-image" rel="noopener">set <code>fetchpriority="high"</code></a> on that one image only. Merchants reorder sections, so the theme has to decide by position. This pattern for a full-width banner section uses <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/use-section-index" rel="noopener"><code>section.index</code></a>:</p>
+      <pre><code>{%- liquid
+  assign img_loading = 'eager'
+  assign img_priority = 'auto'
+  if section.location == 'template' and section.index == 1
+    assign img_priority = 'high'
+  elsif section.index > 3
+    assign img_loading = 'lazy'
+  endif
+-%}
+{{ section.settings.image
+  | image_url: width: 2200
+  | image_tag:
+    loading: img_loading,
+    fetchpriority: img_priority,
+    widths: '375, 750, 1100, 1500, 2200',
+    sizes: '100vw' }}</code></pre>
+      <p>Two details are easy to get wrong. <code>section.index</code> is <code>nil</code> in the theme editor and for statically rendered sections, so write the condition so that "unknown" means eager, as above. And the count restarts in each location, which means the first footer section is also number 1; the <code>section.location</code> check stops it being marked high priority.</p>
+      <p>Adjust <code>sizes</code> to the real layout. <code>100vw</code> is right for a full-width banner and wrong for a product photo that fills half a desktop screen, where it makes the browser download more than it needs.</p>
+      <h3>Don't hide it</h3>
+      <p>A quickly downloaded image still counts as late if the page keeps it invisible. Look for fade-in animations, sliders that wait for JavaScript, and A/B testing snippets that blank the page while they decide. Also check for heroes set as CSS backgrounds: the browser finds those later than a normal <code>&lt;img&gt;</code>.</p>
+      <h3>Check the Liquid</h3>
+      <p>If the HTML itself arrives slowly, no image fix will rescue the page. The <a href="https://shopify.dev/docs/storefronts/themes/tools/theme-inspector" rel="noopener">Shopify Theme Inspector for Chrome</a> shows a flame graph of Liquid render time. The common offenders are loops inside loops, such as a collection page that goes through every variant of every product to draw colour swatches, and metafields looked up again on each pass.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 3</span>
+      <h2>Fix INP: less JavaScript, shorter taps</h2>
+      <p>INP is the metric a load-time test can't show you, because nobody taps anything during a Lighthouse page load. Shopify's <a href="https://help.shopify.com/en/manual/online-store/store-speed/improving-speed" rel="noopener">store speed guide</a> names excess JavaScript from themes, apps or tag managers as the most likely cause of a poor score.</p>
+      <h3>Start by removing scripts</h3>
+      <ol>
+        <li>List the third-party domains that load on your home, collection and product pages. Lighthouse's treemap groups them for you.</li>
+        <li>Put a name next to each one. If nobody on the team can say what a script is for, it's a candidate for removal.</li>
+        <li>Block one domain at a time in DevTools (Network request blocking), reload, and compare scripting time.</li>
+        <li>Remove what doesn't earn its place, including old tags in your tag manager.</li>
+      </ol>
+      <p>Uninstalling an app doesn't necessarily clean up after it. Shopify's <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/audit-remove-third-party-scripts" rel="noopener">script audit guide</a> says to search <code>theme.liquid</code>, the <code>snippets</code> folder and the <code>render</code> tags for leftovers. Do it on a duplicate theme, and delete the tag together with the snippet it calls. For apps you keep, check <strong>Theme settings &gt; App embeds</strong> and switch off anything you aren't using.</p>
+      <h3>Then fix the slow interactions</h3>
+      <p>Record a tap on the variant picker, the cart button, the filters and the menu in the Performance panel with CPU throttling on. Shopify's <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/understanding-inp" rel="noopener">INP guide for themes</a> splits the delay into three phases: waiting for other scripts, running the handler, and drawing the result. The longest one tells you what to fix.</p>
+      <p>Variant pickers often do everything at once: price, stock, gallery, URL, recommendations, analytics. Update what the shopper is looking at, let the browser paint, then do the rest. This uses the <a href="https://web.dev/articles/optimize-long-tasks" rel="noopener">yielding pattern from web.dev</a>, with a fallback for browsers without <code>scheduler.yield</code>, Safari among them:</p>
+      <pre><code>function yieldToMain() {
+  if (globalThis.scheduler?.yield) return scheduler.yield();
+  return new Promise((resolve) =&gt; setTimeout(resolve, 0));
+}
+
+picker.addEventListener('change', async (event) =&gt; {
+  updatePriceAndButton(event.target.value); // what the shopper sees
+  await yieldToMain();                      // let the browser paint
+  updateGallery(event.target.value);
+  await yieldToMain();
+  sendAnalytics(event.target.value);        // what they don't see
+});</code></pre>
+      <p>In production, also ignore stale work if the shopper picks a second variant before the first update ends. For cart drawers and menus, animate <code>transform</code> rather than <code>width</code> or <code>top</code>, which force the browser to recalculate layout on every frame. Features few visitors open, such as a size guide or store locator, can <a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/load-javascript-on-user-interaction" rel="noopener">load their JavaScript on interaction</a>.</p>
+    </section>
+    <section>
+      <span class="kick mono">Step 4</span>
+      <h2>Fix CLS: reserve the space</h2>
+      <p>Layout shift is usually the cheapest of the three to fix. Something arrives late, has no space waiting for it, and pushes the page down just as a thumb reaches for a button. Places to look on a Shopify store:</p>
+      <ul>
+        <li><strong>Images without dimensions.</strong> <a href="https://shopify.dev/docs/api/liquid/filters/image_tag" rel="noopener"><code>image_tag</code></a> outputs width and height for you. Hand-written <code>&lt;img&gt;</code> tags often don't.</li>
+        <li><strong>App blocks</strong> such as review stars, instalment messages and recommendation rows. Give the container a <code>min-height</code> close to the finished size, set separately for mobile and desktop.</li>
+        <li><strong>Announcement bars and cookie banners</strong> inserted above the content. Render the bar in Liquid, and overlay the banner instead of pushing the page.</li>
+        <li><strong>Web fonts</strong> whose letters are wider than the fallback's. Use fewer weights, and a fallback adjusted with <code>size-adjust</code>.</li>
+        <li><strong>Sliders</strong> that show every slide stacked until the script starts. Set the height in CSS.</li>
+      </ul>
+    </section>
+    <section>
+      <span class="kick mono">Step 5</span>
+      <h2>Ship one fix at a time and confirm it</h2>
+      <p>Work on an unpublished theme, then run Lighthouse several times before and after and compare medians, because single runs vary. Test adding to cart, changing variants, filters and tracking too. A fast page that stops recording purchases isn't an improvement.</p>
+      <p>After publishing, give each change time in the field reports before judging it. Shopify's reports will reflect it within days; the PageSpeed Insights field section needs its 28-day window to roll over.</p>
+      <p>A small example from my own work: on launch night the mobile homepage of <a href="../shopify-speed-optimization.html">Kinor Custom Publishing</a> scored 57 in PageSpeed Insights. The cause was a footer newsletter form loading Google reCAPTCHA four times per page, plus two stylesheets delaying the first paint. Loading the form only when the footer comes near, and building the theme's CSS into the page, brought it to 100. Neither problem was visible by looking at the page.</p>
+      <h3>When a new theme is the right answer</h3>
+      <p>Rarely as a first step. If the audit points to images, scripts and app leftovers, fix those in the theme you have. A rebuild makes sense when the theme predates Online Store 2.0, when every section depends on one large script, or when you were planning a redesign anyway. In that case, speed belongs in the brief for the <a href="../themes.html">custom theme</a> from day one.</p>
+    </section>
+    <section>
+      <span class="kick mono">Common questions</span>
+      <h2>Shopify Core Web Vitals, briefly answered</h2>
+      <div class="faq">
+      <h3>Why is my PageSpeed score low when Shopify says my store is good?</h3>
+      <p>The score is a simulated load on a modest phone and slow network. Shopify's report measures your actual visitors. If field data is good on mobile, the low score is a list of possible improvements, not an emergency.</p>
+      <h3>Can an app fix my Core Web Vitals?</h3>
+      <p>Be careful. An app can compress images or delay scripts, but it adds code of its own, and delaying scripts blindly can break tracking or the cart. Remove the causes first.</p>
+      <h3>Which metric should I fix first?</h3>
+      <p>The one that is rated poor on the page type that gets most of your mobile traffic. If several are, start with LCP, then script removal, which often helps LCP and INP together. My <a href="shopify-cro-checklist.html">Shopify CRO checklist</a> covers what to do once the pages are fast.</p>
+      </div>
+    </section>
+    <section>
+      <span class="kick mono">Order up</span>
+      <h2>Want someone to find what is slowing your store down?</h2>
+      <p>I'm Germanjit, a Shopify and Shopify Plus developer based in Portugal, building Shopify stores since 2015. Send me your store URL and I'll look at the field data, trace the slow parts to the theme, app or tag that causes them, and fix them in your theme. See my <a href="https://codebrew.pt/shopify-speed-optimization.html">Shopify speed optimization</a> service, or read how to <a href="https://codebrew.pt/hire-shopify-developer.html">hire a Shopify developer</a>.</p>
+      <div class="cta-row"><a class="btn" href="https://codebrew.pt/#tram">Get in touch <span class="badge"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn ghost" href="https://codebrew.pt/hire-shopify-developer.html">Hire a Shopify developer</a></div>
+    </section>
+  </article>
+  <nav class="shell related" aria-label="More from the brewhouse">
+    <span class="mono muted">More from the brewhouse</span>
+    <ul><li><a class="chip" href="index.html">All notes</a></li><li><a class="chip" href="shopify-cro-checklist.html">Shopify CRO checklist</a></li><li><a class="chip" href="woocommerce-to-shopify-migration.html">WooCommerce to Shopify</a></li><li><a class="chip" href="../shopify-speed-optimization.html">Speed optimization</a></li><li><a class="chip" href="../launch.html">Speed &amp; launch</a></li><li><a class="chip" href="../shopify-developer-portugal.html">Shopify developer in Portugal</a></li><li><a class="chip" href="../hire-shopify-developer.html">Hire a Shopify developer</a></li></ul>
+  </nav>
+</main>
+<a class="back" href="../index.html">&larr; Back to the brewhouse (home)</a>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/Flip.min.js" defer></script>
+<script src="../assets/vendor/Draggable.min.js" defer></script>
+<script src="../assets/vendor/Physics2DPlugin.min.js" defer></script>
+<script src="../assets/vendor/CustomEase.min.js" defer></script>
+<script src="../assets/vendor/CustomWiggle.min.js" defer></script>
+<script src="../assets/vendor/SplitText.min.js" defer></script>
+<script src="../assets/fun.js" defer></script>
+<script src="blog.js" defer></script>
+</body>
+</html>
