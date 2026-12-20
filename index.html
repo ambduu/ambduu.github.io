@@ -22,12 +22,16 @@ addEventListener("load",function(){setTimeout(function(){L.push("OK loaded · "+
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Germanjit Singh Sandhu","jobTitle":"Senior Shopify & Shopify Plus Developer","url":"https://codebrew.pt/","email":"mailto:ambduu@gmail.com","address":{"@type":"PostalAddress","addressRegion":"Coimbra","addressCountry":"PT"},"sameAs":["https://github.com/ambduu","https://www.linkedin.com/in/germanjit-singh-sandhu","https://www.shopify.com/partners/directory/partner/ambduu"],"@id":"https://codebrew.pt/#germanjit","knowsAbout":["Shopify","Shopify Plus","Liquid","Shopify OS 2.0 themes","Checkout UI extensions","Shopify Functions","Shopify B2B","Shopify apps","Headless commerce"],"worksFor":{"@id":"https://codebrew.pt/#codebrew"},"description":"Freelance Shopify and Shopify Plus developer based in Portugal (Coimbra region), building Shopify stores since 2015 and listed in the Shopify Partner Directory on the Shopify Plus partner tier."},{"@type":"ProfessionalService","@id":"https://codebrew.pt/#codebrew","name":"codebrew","alternateName":"codebrew · Germanjit Singh Sandhu","url":"https://codebrew.pt/","image":"https://codebrew.pt/assets/og.jpg","logo":"https://codebrew.pt/assets/favicon.svg","description":"Shopify & Shopify Plus development studio in Portugal: custom themes, checkout extensions, Shopify Functions, B2B, apps and integrations. 200+ stores since 2015.","founder":{"@id":"https://codebrew.pt/#germanjit"},"email":"ambduu@gmail.com","areaServed":[{"@type":"Country","name":"Portugal"},{"@type":"Place","name":"Europe"},{"@type":"Country","name":"United Kingdom"},{"@type":"Country","name":"United States"}],"address":{"@type":"PostalAddress","addressRegion":"Coimbra","addressCountry":"PT"},"sameAs":["https://github.com/ambduu","https://www.linkedin.com/in/germanjit-singh-sandhu","https://www.shopify.com/partners/directory/partner/ambduu"],"knowsAbout":["Shopify","Shopify Plus","Liquid","Shopify OS 2.0 themes","Checkout UI extensions","Shopify Functions","Shopify B2B","Shopify apps","Headless commerce"]},{"@type":"WebSite","@id":"https://codebrew.pt/#site","url":"https://codebrew.pt/","name":"codebrew","publisher":{"@id":"https://codebrew.pt/#codebrew"},"inLanguage":"en"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700;800&family=Rye&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="journey.css?v=1795822524">
-<link rel="stylesheet" href="nightlights.css?v=1795822524">
-<link rel="stylesheet" href="pint.css?v=1795822524">
-<link rel="stylesheet" href="signs2.css?v=1795822524">
+<link rel="stylesheet" href="journey.css?v=1797792000">
+<link rel="stylesheet" href="nightlights.css?v=1797792000">
+<link rel="stylesheet" href="pint.css?v=1797792000">
+<link rel="stylesheet" href="signs2.css?v=1797792000">
+<link rel="stylesheet" href="ux.css?v=1797792000">
+<script defer src="ux.js?v=1797792000"></script>
 </head>
 <body>
+<a class="skip" href="#glance">Skip to services</a>
+<noscript><style>.loader{display:none}</style></noscript>
 <div class="grain" aria-hidden="true"></div>
 
 <!-- loader -->
@@ -55,7 +59,10 @@ addEventListener("load",function(){setTimeout(function(){L.push("OK loaded · "+
         <ellipse class="lg-foam lg-edge lg-drop" cx="566" cy="148" rx="6" ry="8"/>
         <path class="lg-foam lg-edge lg-spl" d="M546 212 Q556 198 566 210 Q576 198 586 212Z"/></g>
     </svg></a>
-  <div class="jh-cta"><a class="pill y" href="#tram">Order a round</a><a class="pill w" href="#taproom">Tap list</a></div>
+  <nav class="jh-nav" id="jhNav" aria-label="Main">
+    <a href="#glance">Services</a><a href="stores.html">Work</a><a href="shopify-speed-optimization.html">Speed</a><a href="hire-shopify-developer.html">How it works</a><a href="blog/">Blog</a><a href="programador-shopify-portugal.html" lang="pt" hreflang="pt">PT</a>
+  </nav>
+  <div class="jh-cta"><a class="pill y" href="#tram">Get a quote</a><button class="jh-burger" id="jhBurger" type="button" aria-expanded="false" aria-controls="jhNav">Menu</button></div>
   <div class="cord-spot" id="cordSpot" aria-hidden="true"></div>
 </header>
 
@@ -65,29 +72,30 @@ addEventListener("load",function(){setTimeout(function(){L.push("OK loaded · "+
 <!-- progress keg on the right edge -->
 <div class="jprog" aria-hidden="true"><i id="jprogFill"></i></div>
 
-<script src="assets/vendor/gsap.min.js?v=1795822524"></script>
-<script src="assets/vendor/ScrollTrigger.min.js?v=1795822524"></script>
-<script src="assets/vendor/CustomEase.min.js?v=1795822524"></script>
-<script src="assets/vendor/CustomWiggle.min.js?v=1795822524"></script>
-<script src="assets/vendor/Physics2DPlugin.min.js?v=1795822524"></script>
-<script src="assets/vendor/SplitText.min.js?v=1795822524"></script>
-<script src="kit.js?v=1795822524"></script>
+<script src="assets/vendor/gsap.min.js?v=1797792000"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=1797792000"></script>
+<script src="assets/vendor/CustomEase.min.js?v=1797792000"></script>
+<script src="assets/vendor/CustomWiggle.min.js?v=1797792000"></script>
+<script src="assets/vendor/Physics2DPlugin.min.js?v=1797792000"></script>
+<script src="assets/vendor/SplitText.min.js?v=1797792000"></script>
+<script src="kit.js?v=1797792000"></script>
 <!-- scenes (each pushes into window.SCENES) -->
-<script src="scenes/10-hero.js?v=1795822524"></script>
-<script src="scenes/20-mill.js?v=1795822524"></script>
-<script src="scenes/30-boil.js?v=1795822524"></script>
-<script src="scenes/40-chill.js?v=1795822524"></script>
-<script src="scenes/50-ferment.js?v=1795822524"></script>
-<script src="work.js?v=1795822524"></script>
-<script src="scenes/60-bottling.js?v=1795822524"></script>
-<script src="scenes/65-taproom.js?v=1795822524"></script>
-<script src="scenes/70-tram.js?v=1795822524"></script>
-<script src="scenes/80-bar.js?v=1795822524"></script>
-<script src="journey.js?v=1795822524"></script>
-<script src="signs2.js?v=1795822524"></script>
-<script src="pint.js?v=1795822524"></script>
-<script src="rope.js?v=1795822524"></script>
-<script src="nightlights.js?v=1795822524"></script>
-<script src="fx.js?v=1795822524"></script>
+<script src="scenes/10-hero.js?v=1797792000"></script>
+<script src="scenes/15-glance.js?v=1797792000"></script>
+<script src="scenes/20-mill.js?v=1797792000"></script>
+<script src="scenes/30-boil.js?v=1797792000"></script>
+<script src="scenes/40-chill.js?v=1797792000"></script>
+<script src="scenes/50-ferment.js?v=1797792000"></script>
+<script src="work.js?v=1797792000"></script>
+<script src="scenes/60-bottling.js?v=1797792000"></script>
+<script src="scenes/65-taproom.js?v=1797792000"></script>
+<script src="scenes/70-tram.js?v=1797792000"></script>
+<script src="scenes/80-bar.js?v=1797792000"></script>
+<script src="journey.js?v=1797792000"></script>
+<script src="signs2.js?v=1797792000"></script>
+<script src="pint.js?v=1797792000"></script>
+<script src="rope.js?v=1797792000"></script>
+<script src="nightlights.js?v=1797792000"></script>
+<script src="fx.js?v=1797792000"></script>
 </body>
 </html>

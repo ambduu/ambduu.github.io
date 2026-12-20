@@ -101,8 +101,16 @@
     const t = document.querySelector(a.getAttribute("href")); if (!t) return;
     e.preventDefault(); const h = a.getAttribute("href");
     // #tram lands where the order slip is ready; other chapters a third of the way in
-    const top = h === "#top" ? 0 : h === "#tram" ? t.offsetTop + t.offsetHeight - innerHeight * (STACK ? 2 : 1) - 4 : t.offsetTop + Math.min(innerHeight * .35, t.offsetHeight - innerHeight);
+    // #glance (the plain "In short" sheet) lands exactly where its sheet is pinned, heading first
+    const top = h === "#top" ? 0 : h === "#glance" ? t.offsetTop : h === "#tram" ? t.offsetTop + t.offsetHeight - innerHeight * (STACK ? 2 : 1) - 4 : t.offsetTop + Math.min(innerHeight * .35, t.offsetHeight - innerHeight);
     window.scrollTo({ top, behavior: K.reduced ? "auto" : "smooth" });
+    // move keyboard focus with the jump (skip link, menu, CTAs), without a second scroll
+    const f = t.querySelector("h1, h2") || t; if (!f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1");
+    // focus only once the smooth scroll has finished, and pin the position: focusing inside a covered/sticky sheet
+    // can make the browser jump on to the end of the page
+    let fd = false; const fin = () => { if (fd) return; fd = true; removeEventListener("scrollend", fin);
+      f.focus({ preventScroll: true }); requestAnimationFrame(() => { if (Math.abs(scrollY - top) > 2) window.scrollTo({ top, behavior: "auto" }); }); };
+    addEventListener("scrollend", fin); setTimeout(fin, K.reduced ? 50 : 1600);
   }));
 
   // the scenes are built for one orientation; rebuild when the screen flips between portrait and landscape

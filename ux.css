@@ -1,0 +1,36 @@
+/* UX review (Dec 2026): a real menu in the header, a skip link, and no blank page without JS */
+.skip { position: fixed; left: 12px; top: -60px; z-index: 200; padding: 10px 16px; background: #2b1a12; color: #ffe27a; font: 800 14px Archivo, sans-serif; border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; }
+.jh-nav { display: flex; align-items: center; gap: 22px; margin-left: 18px; font: 800 13px Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.jh-nav a { color: inherit; text-decoration: none; white-space: nowrap; opacity: .92; padding: 6px 0; }
+.jh-nav a:hover, .jh-nav a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.jh-nav a:focus-visible, .jh-burger:focus-visible, .jh .pill:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.jh .pill.w { display: none !important; }
+.jh .pill.y { border-radius: 999px; }
+.jh-burger { display: none; border-radius: 999px; }
+@media (max-width: 1100px) {
+  .jh-nav { display: none; position: absolute; top: calc(100% - 4px); right: 16px; margin: 0; flex-direction: column; align-items: stretch; gap: 0; min-width: 220px;
+    background: #2b1a12; color: #fff8ec; padding: 8px 0; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.35); letter-spacing: .06em; }
+  .jh-nav a { padding: 14px 22px; opacity: 1; }
+  .jh.open .jh-nav { display: flex; }
+  .jh-burger { display: block; }
+  .jh-cta { gap: 8px; }
+}
+@media (min-width: 1101px) and (max-width: 1320px) { .jh-nav { gap: 14px; font-size: 12px; letter-spacing: .04em; margin-left: 6px; } }
+/* the plain "at a glance" sheet stays plain: no night lantern / after-hours notes over the text */
+#glance .night, #glance .night-bloom, #glance .ah-box { display: none !important; }
+
+/* once past the hero the header gets its own tinted bar, so it never sits on top of text or busy art */
+.jh { transition: color .4s, background-color .3s, padding .3s; }
+.jh.solid { background: rgba(43,26,18,.9); color: #fff; padding-top: 12px; padding-bottom: 12px; box-shadow: 0 6px 20px rgba(20,10,0,.18); }
+.jh.solid::before { opacity: 0; }
+.jh.solid[data-tone="dark"] { background: rgba(250,245,235,.94); color: #2b1a12; }
+[data-theme="dark"] .jh.solid, [data-theme="dark"] .jh.solid[data-tone="dark"] { background: rgba(22,17,30,.92); color: #fff; }
+/* touch-size header buttons */
+.jh .pill.y, .jh-burger { min-height: 44px; align-items: center; justify-content: center; }
+.jh .pill.y { display: inline-flex; }
+@media (min-width: 1101px) { .jh-burger { display: none !important; } }
+.jh-burger { min-width: 76px; }
+[data-theme="dark"] .jh-burger { background: rgba(255,226,122,.14); color: #ffe27a; box-shadow: inset 0 0 0 1.5px rgba(255,226,122,.6); }
+@media (max-width: 1100px) { .jh-burger { display: inline-flex; } }
+@media (max-width: 380px) { .jh { gap: 8px; padding-left: 12px; padding-right: 12px; } .jh-logo { font-size: 20px; } .jh .pill.y { padding: 0 12px; font-size: 11px; } .jh-burger { min-width: 64px; padding: 0 10px; } }

@@ -277,7 +277,7 @@ SCENES.push({
         const hk = hero ? hero.querySelector(".kbox").getBoundingClientRect().width / 1440 : k;
         const x0b = a.left + a.width * .6, y0 = a.top + a.height * .1, top = (document.getElementById("jh")?.offsetHeight || 60) + 6;
         // text cards the grain should pass BEHIND (never over the words)
-        const cover = [stage.querySelector(".ml-label"), hero && hero.querySelector("#h-ticketwrap"), hero && hero.querySelector(".h-copy")]
+        const cover = [stage.querySelector(".ml-label"), hero && hero.querySelector("#h-ticketwrap"), hero && hero.querySelector(".h-copy"), document.getElementById("glIn")]
           .filter(Boolean).map(e => e.getBoundingClientRect()).filter(r => r.width && r.bottom > 0 && r.top < innerHeight);
         gs.forEach(o => {
           const t = (p - o.t0) / W;

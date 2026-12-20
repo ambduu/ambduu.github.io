@@ -190,27 +190,28 @@
           <form class="tr-slip" id="tr-form" novalidate aria-labelledby="tr-title">
             <i class="tr-pin a" aria-hidden="true"></i><i class="tr-pin b" aria-hidden="true"></i>
             <div class="tr-band"><span>Contact form · Bilhete</span><span>Nº <b id="tr-no">0028</b></span></div>
-            <h2 id="tr-title">Order a round</h2>
-            <p class="tr-lead">Tell me what you're thirsty for. I answer within one working day, usually before the foam settles.</p>
+            <h2 id="tr-title">Get a quote</h2>
+            <p class="tr-lead">Tell me about your store and what you need. I reply within one working day.</p>
             <svg class="tr-pint" viewBox="0 0 70 104" aria-hidden="true"><defs><clipPath id="tr-glass"><path d="M6 8 H64 L57 96 Q35 100 13 96Z"/></clipPath></defs>
               <path d="M6 8 H64 L57 96 Q35 100 13 96Z" fill="#eadcc0"/>
               <g clip-path="url(#tr-glass)"><g id="tr-beer" transform="translate(0 100)"><rect width="70" height="110" fill="#e9a03a"/><rect x="44" width="30" height="110" fill="#d98a22"/>
                 <path d="M0 2 Q6 -8 12 0 Q18 -9 25 -1 Q32 -9 39 -1 Q46 -9 53 -1 Q60 -9 70 0 V8 H0Z" fill="#fffaf0"/></g>
                 <rect x="13" y="16" width="5" height="70" fill="#fff" opacity=".45"/></g></svg>
             <span class="tr-pct" id="tr-pct">0% poured</span>
-            <input class="tr-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="tr-hp" name="_hpx" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="tr-row">
-              <label class="tr-f"><span>Your name <em>*</em></span><input name="name" required autocomplete="name" placeholder="Ana Sousa"></label>
-              <label class="tr-f"><span>Email <em>*</em></span><input name="email" type="email" required autocomplete="email" placeholder="ana@store.com"></label>
+              <label class="tr-f"><span>Your name <em>*</em></span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+              <label class="tr-f"><span>Email <em>*</em></span><input name="email" type="email" required autocomplete="email" inputmode="email" pattern="[^@ ]+@[^@ ]+[.][^@ .]{2,}" placeholder="you@yourstore.com"></label>
             </div>
             <label class="tr-f"><span>What do you need? <em>*</em></span>
-              <select name="type" required><option value="">Choose a service…</option><option>New custom theme</option><option>Shopify Plus build</option><option>App or integration</option><option>Speed fix</option><option>Hiring</option><option>Just saying Saúde</option></select></label>
-            <label class="tr-f"><span>Project details <em>*</em></span><textarea name="msg" rows="3" required placeholder="Your store link, what you need built or fixed, and a rough timeline"></textarea></label>
-            <div class="tr-actions"><button type="submit">Send message <i>→</i></button>
-              <span class="tr-or">or <a href="mailto:ambduu@gmail.com">ambduu@gmail.com</a></span></div>
+              <select name="type" required><option value="">Choose one…</option><option>Speed fix</option><option>New or rebuilt theme</option><option>Shopify Plus (checkout, B2B, Functions)</option><option>App or integration</option><option>Ongoing support</option><option>Not sure yet, help me decide</option><option>Long-term contract or role</option></select></label>
+            <label class="tr-f"><span>Project details <em>*</em></span><textarea name="msg" rows="3" required placeholder="Your store link, what you need, and when you need it"></textarea></label>
+            <div class="tr-actions"><button type="submit">Send request <i>→</i></button>
+              <span class="tr-or">Reply within 1 working day · or <a href="mailto:ambduu@gmail.com">ambduu@gmail.com</a></span></div>
+            <p class="tr-priv">Sent by FormSubmit to Germanjit's inbox and used only to reply to you. You'll get a copy by email.</p>
             <p class="tr-done" id="tr-done" role="status" aria-live="polite"></p>
             <div class="tr-links"><a href="https://www.linkedin.com/in/germanjit-singh-sandhu" target="_blank" rel="noopener"><span>LinkedIn ↗</span></a><a href="https://github.com/ambduu" target="_blank" rel="noopener"><span>GitHub ↗</span></a></div>
-            <div class="tr-stamp" aria-hidden="true">Pago!<small>Saúde · cheers</small></div>
+            <div class="tr-stamp" aria-hidden="true">Enviado!<small>Obrigado · thanks</small></div>
           </form>
         </div>
       </div>
@@ -339,16 +340,19 @@
         .tr-actions button:hover { transform: translateY(-2px); } .tr-actions button:hover i { transform: translateX(5px); }
         .tr-slip :focus-visible, .tr-barril:focus-visible { outline: 3px solid #3fa0d8; outline-offset: 3px; }
         .tr-or { font: 600 12.5px Archivo, sans-serif; color: #7a6450; } .tr-or a { color: #c46a1f; font-weight: 800; }
-        .tr-done { margin: 8px 0 0; font: 600 12.5px/1.4 Archivo, sans-serif; color: #2f6d1f; } .tr-done:empty { display: none; }
+        .tr-done { margin: 8px 0 0; font: 700 13.5px/1.4 Archivo, sans-serif; color: #2f6d1f; } .tr-done:empty { display: none; } .tr-done.err { color: #b3261e; } .tr-done a { color: inherit; }
+        .tr-priv { margin: 6px 0 0; font: 500 11.5px/1.35 Archivo, sans-serif; color: #7a6450; }
         .tr-links { display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 2px dashed #e2d0aa; }
         .tr-links a { flex: 1; padding: 4px; text-decoration: none; background: ${tile("#2457a8", "#f6f2ea", "#6b8fcf")} 0 0/22px 22px; transition: transform .2s; }
         .tr-links a span { display: block; padding: 7px 6px; text-align: center; background: #fbf4e4; font: 800 11px Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #2457a8; }
         .tr-links a:hover { transform: translateY(-2px) rotate(-1deg); } .tr-links a:hover span { background: #fff; }
-        .tr-stamp { position: absolute; right: 22px; bottom: 74px; padding: 8px 14px 6px; border: 4px solid #e2463a; color: #e2463a; font: 400 28px/1 "Archivo Black", sans-serif; text-transform: uppercase; text-align: center; transform: rotate(-12deg) scale(2.2); opacity: 0; pointer-events: none; mix-blend-mode: multiply; }
+        .tr-stamp { position: absolute; right: 26px; bottom: 236px; padding: 8px 14px 6px; border: 4px solid #e2463a; color: #e2463a; font: 400 28px/1 "Archivo Black", sans-serif; text-transform: uppercase; text-align: center; transform: rotate(-12deg) scale(2.2); opacity: 0; pointer-events: none; mix-blend-mode: multiply; }
         .tr-stamp small { display: block; font: 800 10px Archivo, sans-serif; letter-spacing: .2em; margin-top: 3px; }
         .tr-slip.sent .tr-stamp { animation: trstamp .5s cubic-bezier(.2,1.6,.4,1) forwards; }
         @keyframes trstamp { to { opacity: .9; transform: rotate(-12deg) scale(1); } }
         @media (max-height: 780px) and (min-width: 821px) { .tr-lead { display: none; } .tr-plate { display: none; } .tr-stop { top: 76px; } .tr-pct { top: 112px; } .tr-pint { top: 40px; } }
+        .tr-actions button { min-height: 44px; font-size: 13.5px; }
+        @media (max-width: 820px) { .tr-stamp { display: none; } .tr-priv { font-size: 11px; } }
         @media (max-width: 820px) {
           .tr-stop { left: 10px; right: 10px; width: auto; top: auto; bottom: 10px; }
           .tr-stopPole, .tr-plate { display: none; }
@@ -502,7 +506,7 @@
       form.addEventListener("input", e => { if (e.target.name === "msg") touched.msg = true; if (e.target.name === "type") touched.type = true; level(); });
       form.addEventListener("change", level);
       // live order ticket from the hero
-      const guess = s => /plus/i.test(s) ? "Shopify Plus build" : /speed|slow|fast|core web|lighthouse/i.test(s) ? "Speed fix" : /\bapp\b|integrat|api|erp|sync/i.test(s) ? "App or integration" : /hir|job|role|position|contract/i.test(s) ? "Hiring" : /theme|design|redesign|store/i.test(s) ? "New custom theme" : "";
+      const guess = s => /plus/i.test(s) ? "Shopify Plus (checkout, B2B, Functions)" : /speed|slow|fast|core web|lighthouse/i.test(s) ? "Speed fix" : /\bapp\b|integrat|api|erp|sync/i.test(s) ? "App or integration" : /hir|job|role|position|contract/i.test(s) ? "Long-term contract or role" : /theme|design|redesign|store/i.test(s) ? "New or rebuilt theme" : "";
       const prefill = v => {
         v = (typeof v === "string" ? v : window.BREW_ORDER || "").trim(); if (!v) return;
         if (!touched.msg) form.msg.value = v;
@@ -514,33 +518,33 @@
       document.addEventListener("brew:order", onOrder); window.addEventListener("brew:order", onOrder);
       form.addEventListener("submit", e => {
         e.preventDefault();
-        if (form.company.value) return;
+        if (form._hpx.value) return;
         if (!form.reportValidity()) return;
-        const no = $("#tr-no").textContent, type = form.type.value || "a round", name = form.name.value.trim();
-        const subject = `Order Nº ${no} on the 28: ${type} (${name})`;
-        const body = `${form.msg.value.trim()}\n\nThirsty for: ${type}\n\n${name}\n${form.email.value.trim()}`;
+        const no = $("#tr-no").textContent, type = form.type.value || "General", name = form.name.value.trim();
+        const subject = `Quote request Nº ${no}: ${type} (${name})`;
+        const body = `${form.msg.value.trim()}\n\nService: ${type}\n\n${name}\n${form.email.value.trim()}`;
         const btn = form.querySelector('button[type="submit"]'), label = btn.innerHTML;
         const mailto = `mailto:ambduu@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        btn.disabled = true; btn.innerHTML = "Pouring… <i>→</i>";
+        btn.disabled = true; btn.innerHTML = "Sending… <i>→</i>"; done.classList.remove("err"); done.textContent = "";
         // FormSubmit emails the order straight to Germanjit; the visitor never leaves the page
         fetch("https://formsubmit.co/ajax/ambduu@gmail.com", {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name, email: form.email.value.trim(), "Thirsty for": type, message: form.msg.value.trim(),
-            _subject: subject, _replyto: form.email.value.trim(), _template: "table", _captcha: "false" })
+          body: JSON.stringify({ name, email: form.email.value.trim(), Service: type, message: form.msg.value.trim(),
+            _subject: subject, _replyto: form.email.value.trim(), _template: "table", _captcha: "false",
+            _autoresponse: "Thanks for your message. Germanjit has it and will reply within one working day. (This is an automatic copy from codebrew.pt.)" })
         }).then(r => r.json().then(j => ({ ok: r.ok && String(j.success) === "true", j }))).then(({ ok, j }) => {
           if (!ok) throw new Error(j && j.message || "send failed");
           pour(1.08, .6);
           form.classList.remove("sent"); void form.offsetWidth; form.classList.add("sent");
-          done.innerHTML = `Cheers, ${name.split(" ")[0]}! Your order is on its way to Germanjit. He answers within one working day.`;
+          done.textContent = `Thanks, ${name.split(" ")[0]}! Your message is with Germanjit. He'll reply within one working day.`;
           if (!K.reduced) gsap.fromTo(form, { rotation: -.8 }, { rotation: 1.2, duration: .5, ease: "elastic.out(1,.3)" });
           form.reset(); btn.innerHTML = "Sent ✓";
           setTimeout(() => { btn.disabled = false; btn.innerHTML = label; }, 6000);
         }).catch(() => {
           // the service is unreachable: fall back to the visitor's own mail app with everything pre-filled
           btn.disabled = false; btn.innerHTML = label;
-          form.classList.remove("sent"); void form.offsetWidth; form.classList.add("sent");
-          done.innerHTML = `The tap jammed. Your mail app should open with the order ready; nothing popped up? Write to <a href="mailto:ambduu@gmail.com">ambduu@gmail.com</a>.`;
-          setTimeout(() => { location.href = mailto; }, 900);
+          form.classList.remove("sent"); done.classList.add("err");
+          done.innerHTML = `Sorry, that didn't send. Nothing was lost: <a href="${mailto.replace(/"/g, "&quot;")}">open it in your email app</a>, or write to ambduu@gmail.com.`;
         });
       });
     }
