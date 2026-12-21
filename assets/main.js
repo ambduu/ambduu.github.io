@@ -39,6 +39,26 @@ const ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-
   document.documentElement.dataset.theme = saved || "dark";
 })();
 
+/* ---- Contact form copy: follows the page language ---- */
+const PT = document.documentElement.lang.toLowerCase().startsWith("pt");
+const CT = PT ? {
+  cta: "Pedir orçamento", short: "Orçamento", close: "Fechar", eyebrow: "Contacto · orçamento", title: "Fale-me do seu projeto",
+  name: "Nome", email: "Email", type: "De que precisa?", pick: "Escolha uma opção",
+  types: ["Projeto Shopify Plus", "Extensões de checkout ou Shopify Functions", "Tema à medida", "App, API ou headless", "Velocidade ou correções no tema", "Contratação: freelance ou a tempo inteiro", "Outro assunto"],
+  msg: "O seu projeto (link da loja, objetivos, prazos)", send: "Enviar mensagem", sending: "A enviar…",
+  note: "Enviado através do FormSubmit para o email do Germanjit e usado apenas para lhe responder. Resposta em um dia útil.",
+  okT: "Mensagem enviada", ok: "Obrigado. O Germanjit recebeu a sua mensagem e responde em um dia útil.",
+  err: "Não foi possível enviar. O seu texto continua aqui. ", open: "Abrir no seu email", or: " ou escreva para ", general: "Geral", subject: "Pedido de orçamento"
+} : {
+  cta: "Get a quote", short: "Quote", close: "Close", eyebrow: "Contact · quote request", title: "Tell me about your project",
+  name: "Your name", email: "Email", type: "What do you need?", pick: "Choose one",
+  types: ["Shopify Plus build", "Checkout extensions or Shopify Functions", "Custom theme", "App, API or headless build", "Speed or theme fixes", "Hiring: contract or full-time role", "Something else"],
+  msg: "Your project (store link, goals, timing)", send: "Send message", sending: "Sending…",
+  note: "Sent by FormSubmit to Germanjit's inbox and used only to reply to you. Replies within one business day.",
+  okT: "Message sent", ok: "Thank you. Germanjit has your message and will reply within one business day.",
+  err: "Sorry, that didn't send. Your text is still here. ", open: "Open it in your email app", or: " or write to ", general: "General", subject: "Quote request"
+};
+
 /* ---- 3. Inject shared chrome ---- */
 function chrome() {
   const here = location.pathname.split("/").pop() || "index.html";
@@ -58,7 +78,7 @@ function chrome() {
     <header class="hdr"><div class="shell">
       <div class="pill">
         <a class="brand" href="index.html" data-pour><i></i>${SITE.brand}</a>
-        <nav class="nav" aria-label="Main">${navLinks}<a href="#contact" data-contact>Order up</a></nav>
+        <nav class="nav" aria-label="Main">${navLinks}</nav>
       </div>
       <div class="right">
       <div class="cord-spot" id="cordSpot" aria-hidden="true"></div>
@@ -69,13 +89,14 @@ function chrome() {
           <button class="knob" id="knob" aria-label="Switch stout or lager theme"><span class="puff"></span><span class="puff"></span><span class="puff"></span></button>
           <small id="roast">Stout</small>
         </div>
+        <a class="hdr-cta" href="#contact" data-contact aria-label="${CT.cta}"><span class="l">${CT.cta}</span><span class="s">${CT.short}</span></a>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
       </div>
       </div>
     </div></header>
     <div class="navm" id="navm" aria-hidden="true">
       <button class="close" id="navclose" aria-label="Close menu">×</button>
-      <nav>${navLinks}<a href="#contact" data-contact>Order up</a></nav>
+      <nav>${navLinks}<a href="#contact" data-contact>${CT.cta}</a></nav>
       <p class="mono muted">Taps open · shipping worldwide</p>
     </div>
     <canvas class="rope-cv" id="ropeCv" aria-hidden="true"></canvas>
@@ -97,7 +118,7 @@ function chrome() {
       <div class="cols">
         <div><p class="h2" style="font-size:clamp(28px,3vw,40px);margin:0">Small batches,<br>shipped fast.</p><p class="muted" style="margin:14px 0 0;max-width:34ch">Senior Shopify &amp; Shopify Plus developer, brewing stores since 2015. Based in Portugal, pouring worldwide.</p></div>
         <div><h4 class="mono">On tap</h4><ul>${work}</ul></div>
-        <div><h4 class="mono">Find your way</h4><ul><li><a href="index.html" data-pour>Back to the bar</a></li><li><a href="index.html#story" data-pour>Brew history</a></li><li><a href="#contact" data-contact>Order up (contact)</a></li><li><a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn tab ↗</a></li><li><a href="${SITE.github}" target="_blank" rel="noopener">GitHub cellar ↗</a></li></ul></div>
+        <div><h4 class="mono">Find your way</h4><ul><li><a href="index.html" data-pour>Back to the bar</a></li><li><a href="index.html#story" data-pour>Brew history</a></li><li><a href="#contact" data-contact>${CT.cta}</a></li><li><a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn tab ↗</a></li><li><a href="${SITE.github}" target="_blank" rel="noopener">GitHub cellar ↗</a></li></ul></div>
         <div><h4 class="mono">Bar status</h4><ul><li><span class="dot" style="display:inline-block;margin-right:8px"></span>Taps open, taking orders</li><li>Remote across Europe · hybrid PT/DE/FR</li><li>Lisbon time <span id="clock2">--:--</span></li></ul></div>
       </div>
       <div class="wm" aria-hidden="true">${SITE.brand}</div>
@@ -110,22 +131,22 @@ function chrome() {
       <div class="panel" data-lenis-prevent>
         <button class="x" data-close aria-label="Close">×</button>
         <canvas class="pint" id="pint" aria-hidden="true"></canvas>
-        <span class="mono muted">Open a tab · start a project</span>
+        <span class="mono muted">${CT.eyebrow}</span>
         <form id="ct-form" novalidate>
-          <h2 id="ct-title">What are we brewing?</h2>
+          <h2 id="ct-title">${CT.title}</h2>
           <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="field"><label for="ct-name">Your name (for the tab)</label><input id="ct-name" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="ct-email">Email (where the bartender replies)</label><input id="ct-email" name="email" type="email" required autocomplete="email"></div>
-          <div class="field"><label for="ct-type">What are you thirsty for?</label>
-            <select id="ct-type" name="type"><option value="">Pick your poison…</option><option>A Shopify Plus build</option><option>Checkout extensions or Shopify Functions</option><option>A custom OS 2.0 theme</option><option>An app, API or headless build</option><option>A speed fix or theme rescue</option><option>Hiring: contract or full-time role</option><option>Surprise me, something else</option></select></div>
-          <div class="field"><label for="ct-msg">Pour your heart out (the project brief)</label><textarea id="ct-msg" name="msg" required></textarea></div>
-          <button class="btn" type="submit">Send it to the bar <span class="badge">${ARROW}</span></button>
-          <p class="muted" style="font-size:14px;margin:14px 0 0">Fill it up and watch the pint pour. Replies within one business day.</p>
+          <div class="field"><label for="ct-name">${CT.name}</label><input id="ct-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="ct-email">${CT.email}</label><input id="ct-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="ct-type">${CT.type}</label>
+            <select id="ct-type" name="type"><option value="">${CT.pick}</option>${CT.types.map(t => `<option>${t}</option>`).join("")}</select></div>
+          <div class="field"><label for="ct-msg">${CT.msg}</label><textarea id="ct-msg" name="msg" required></textarea></div>
+          <button class="btn" type="submit"><span class="lbl">${CT.send}</span> <span class="badge">${ARROW}</span></button>
+          <p class="ct-err" id="ct-err" role="alert"></p>
+          <p class="muted" style="font-size:14px;margin:14px 0 0">${CT.note}</p>
         </form>
-        <div class="sent">
-          <h2>Order on its way 🍺</h2>
-          <p class="muted">Your email app just opened with the message ready to go. Hit send there and I'll reply within one business day.</p>
-          <p class="muted">Nothing popped up? The bar's address is <a href="mailto:${SITE.email}" style="color:var(--accent)">${SITE.email}</a>.</p>
+        <div class="sent" id="ct-sent" tabindex="-1" role="status">
+          <h2>${CT.okT}</h2>
+          <p class="muted">${CT.ok}</p>
         </div>
       </div>
     </div>
@@ -1611,13 +1632,26 @@ function modals() {
     e.preventDefault();
     if (f.company.value) return; // bot
     if (!f.reportValidity()) return;
-    const subject = `New order at the bar: ${f.type.value || "a project"} — ${f.name.value}`;
-    const body = `${f.msg.value}\n\n— ${f.name.value}\n${f.email.value}`;
-    window.__pint?.cheers(); Sfx.play("clink"); window.__mascot?.cheers();
-    setTimeout(() => {
-      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      $("#contact").classList.add("done");
-    }, 1100);
+    if (f.dataset.busy) return;
+    const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.msg.value.trim(), type = f.type.value || CT.general;
+    const subject = `${CT.subject}: ${type} (${name})`;
+    const btn = $("button[type=submit]", f), lbl = $(".lbl", btn), err = $("#ct-err");
+    f.dataset.busy = "1"; btn.disabled = true; lbl.textContent = CT.sending; err.textContent = "";
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+    // Success is shown only after FormSubmit confirms it accepted the message
+    fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
+      method: "POST", signal: ctl.signal, referrerPolicy: "origin",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ name, email, Service: type, message: msg, Page: location.pathname, _subject: subject, _replyto: email, _template: "table", _captcha: "false" })
+    }).then(r => r.json().then(j => { if (!r.ok || String(j.success) !== "true") throw new Error("send failed"); })).then(() => {
+      f.reset(); $("#contact").classList.add("done"); $("#ct-sent").focus();
+      try { window.__pint?.cheers(); Sfx.play("clink"); window.__mascot?.cheers(); } catch (_) {}
+    }).catch(() => {
+      const link = document.createElement("a"), direct = document.createElement("a");
+      link.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${msg}\n\n${name}\n${email}`)}`;
+      link.textContent = CT.open; direct.href = `mailto:${SITE.email}`; direct.textContent = SITE.email;
+      err.append(CT.err, link, CT.or, direct, ".");
+    }).finally(() => { clearTimeout(timer); delete f.dataset.busy; btn.disabled = false; lbl.textContent = CT.send; });
   });
 }
 

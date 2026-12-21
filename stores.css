@@ -87,12 +87,13 @@ h1 { margin: 0; font: 400 clamp(34px, 6vw, 68px)/.95 "Archivo Black", Archivo, s
 
 @media (max-width: 640px) {
   .sh { padding: 10px 16px; } .sh-logo { font-size: 23px; }
-  .sh-nav { gap: 10px; font-size: 13px; } .sh-cta { display: none; }
+  .sh-nav { gap: 10px; font-size: 13px; } .sh-cta { padding: 9px 10px; white-space: nowrap; }
+  .sh-nav a:first-child { font-size: 0; } .sh-nav a:first-child::before { content: "← Home"; font-size: 13px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin: 22px -16px 4px; padding: 2px 16px 8px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; }
   .grid { grid-template-columns: 1fr; }
   .lb-meta { flex-direction: column; align-items: stretch; } .lb-act .btn { flex: 1; justify-content: center; }
 }
-@media (max-width: 380px) { .sh-nav a:first-child { font-size: 0; } .sh-nav a:first-child::before { content: "← Journey"; font-size: 13px; } }
+@media (max-width: 380px) { .sh-nav a:first-child { font-size: 0; } .sh-nav a:first-child::before { content: "← Home"; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
